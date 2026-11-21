@@ -19,9 +19,7 @@ use Inertia\Response;
 
 class VendaController extends Controller
 {
-    public function __construct(private readonly VendaService $vendas)
-    {
-    }
+    public function __construct(private readonly VendaService $vendas) {}
 
     public function index(Request $request): Response
     {
@@ -72,10 +70,12 @@ class VendaController extends Controller
     {
         $negociacao = null;
 
-        if ($request->filled('negociacao')) {
+        $negociacaoId = $request->input('negociacao') ?? $request->input('negociacao_id');
+
+        if ($negociacaoId) {
             $negociacao = Negociacao::query()
                 ->with(['produto:id,nome,sku,preco_venda', 'produto.imagens', 'variacao', 'cliente:id,nome,telefone'])
-                ->find($request->integer('negociacao'));
+                ->find((int) $negociacaoId);
         }
 
         return Inertia::render('Painel/Vendas/Formulario', [

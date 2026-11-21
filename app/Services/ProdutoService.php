@@ -15,8 +15,7 @@ class ProdutoService
     public function __construct(
         private readonly ImagemService $imagens,
         private readonly EstoqueService $estoque,
-    ) {
-    }
+    ) {}
 
     /**
      * @param  array<string, mixed>  $dados

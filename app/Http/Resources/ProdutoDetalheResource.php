@@ -2,11 +2,12 @@
 
 namespace App\Http\Resources;
 
+use App\Models\Produto;
 use App\Services\WhatsAppService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-/** @mixin \App\Models\Produto */
+/** @mixin Produto */
 class ProdutoDetalheResource extends JsonResource
 {
     public function __construct(

@@ -13,9 +13,7 @@ use Inertia\Response;
 
 class BannerController extends Controller
 {
-    public function __construct(private readonly ImagemService $imagens)
-    {
-    }
+    public function __construct(private readonly ImagemService $imagens) {}
 
     public function index(): Response
     {

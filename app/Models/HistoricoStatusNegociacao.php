@@ -16,6 +16,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 ])]
 class HistoricoStatusNegociacao extends Model
 {
+    protected $table = 'historicos_status_negociacoes';
+
     protected function casts(): array
     {
         return [

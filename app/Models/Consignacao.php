@@ -21,6 +21,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 ])]
 class Consignacao extends Model
 {
+    protected $table = 'consignacoes';
+
     protected function casts(): array
     {
         return [

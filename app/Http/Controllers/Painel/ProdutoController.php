@@ -17,9 +17,7 @@ use Inertia\Response;
 
 class ProdutoController extends Controller
 {
-    public function __construct(private readonly ProdutoService $produtos)
-    {
-    }
+    public function __construct(private readonly ProdutoService $produtos) {}
 
     public function index(Request $request): Response
     {

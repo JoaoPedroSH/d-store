@@ -34,7 +34,7 @@ const indiceBanner = ref(0);
 const bannerAtual = computed(() => props.banners[indiceBanner.value] ?? null);
 
 const linkContato = computed(() =>
-    linkWhatsApp(loja.value.whatsapp, 'Olá! Gostaria de conhecer as peças da Lemari Store.'),
+    linkWhatsApp(loja.value.whatsapp, 'Olá! Gostaria de conhecer as peças da Demari Store.'),
 );
 
 function avancarBanner(direcao) {
@@ -331,7 +331,7 @@ function avancarBanner(direcao) {
             <div class="relative overflow-hidden rounded-[2rem] bg-menu px-6 py-12 text-center sm:px-12 lg:py-16">
                 <div class="absolute -top-24 -right-16 h-64 w-64 rounded-full border border-[#8c6d3f]/40" />
                 <div class="absolute -bottom-20 -left-10 h-52 w-52 rounded-full bg-[#8c6d3f]/20 blur-3xl" />
-                <p class="relative text-[10px] font-bold tracking-[0.26em] text-[#d9c3a0] uppercase">Fale com a Lemari</p>
+                <p class="relative text-[10px] font-bold tracking-[0.26em] text-[#d9c3a0] uppercase">Fale com a Demari</p>
                 <h2 class="relative mx-auto mt-3 max-w-2xl font-titulos text-4xl leading-tight font-semibold text-white sm:text-5xl">
                     Vamos encontrar a peça certa para você?
                 </h2>

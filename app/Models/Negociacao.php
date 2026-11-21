@@ -22,6 +22,8 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 ])]
 class Negociacao extends Model
 {
+    protected $table = 'negociacoes';
+
     protected function casts(): array
     {
         return [

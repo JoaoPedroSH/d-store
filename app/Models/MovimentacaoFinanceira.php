@@ -17,6 +17,8 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 ])]
 class MovimentacaoFinanceira extends Model
 {
+    protected $table = 'movimentacoes_financeiras';
+
     protected function casts(): array
     {
         return [

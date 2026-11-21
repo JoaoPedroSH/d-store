@@ -15,9 +15,7 @@ use Inertia\Response;
 
 class RepasseController extends Controller
 {
-    public function __construct(private readonly RepasseService $repasses)
-    {
-    }
+    public function __construct(private readonly RepasseService $repasses) {}
 
     public function index(Request $request): Response
     {

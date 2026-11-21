@@ -2,10 +2,11 @@
 
 namespace App\Http\Resources;
 
+use App\Models\Consignacao;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-/** @mixin \App\Models\Consignacao */
+/** @mixin Consignacao */
 class ConsignacaoResource extends JsonResource
 {
     /**

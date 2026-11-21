@@ -19,9 +19,7 @@ use Inertia\Response;
 
 class NegociacaoController extends Controller
 {
-    public function __construct(private readonly NegociacaoService $negociacoes)
-    {
-    }
+    public function __construct(private readonly NegociacaoService $negociacoes) {}
 
     public function index(Request $request): Response
     {

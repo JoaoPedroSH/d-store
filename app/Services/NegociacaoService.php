@@ -2,14 +2,14 @@
 
 namespace App\Services;
 
+use App\Enums\StatusNegociacao;
 use App\Models\HistoricoStatusNegociacao;
 use App\Models\Negociacao;
-use App\Enums\StatusNegociacao;
+use Illuminate\Validation\ValidationException;
 
 class NegociacaoService
 {
-    public function __construct(private readonly EstoqueService $estoque) {
-    }
+    public function __construct(private readonly EstoqueService $estoque) {}
 
     /**
      * @param  array{produto_id: int, variacao_id?: int|null, cliente_id?: int|null, status?: string, observacoes?: string|null, preco_venda?: float|string|null, desconto?: float|string|null}  $dados
@@ -61,7 +61,7 @@ class NegociacaoService
         ?string $observacao = null,
     ): Negociacao {
         if ($novoStatus === StatusNegociacao::Vendido) {
-            throw \Illuminate\Validation\ValidationException::withMessages([
+            throw ValidationException::withMessages([
                 'status' => 'Registre a venda para concluir a negociação.',
             ]);
         }

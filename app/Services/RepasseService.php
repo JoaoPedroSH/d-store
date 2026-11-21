@@ -9,8 +9,7 @@ use Illuminate\Validation\ValidationException;
 
 class RepasseService
 {
-    public function __construct(private readonly MovimentacaoService $movimentacoes) {
-    }
+    public function __construct(private readonly MovimentacaoService $movimentacoes) {}
 
     public function pagar(Venda $venda, ?string $observacao = null): Venda
     {

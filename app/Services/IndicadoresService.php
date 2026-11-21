@@ -3,7 +3,6 @@
 namespace App\Services;
 
 use App\Enums\StatusCompra;
-use App\Enums\StatusNegociacao;
 use App\Enums\StatusProduto;
 use App\Enums\StatusRepasse;
 use App\Enums\TipoAquisicao;

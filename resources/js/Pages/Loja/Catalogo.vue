@@ -95,7 +95,7 @@ watch(
             <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
                 <p class="flex items-center gap-2 text-[10px] font-bold tracking-[0.26em] text-marca-escura uppercase">
                     <span class="h-px w-8 bg-marca" />
-                    Coleção Lemari
+                    Coleção Demari
                 </p>
                 <div class="mt-4 flex flex-wrap items-end justify-between gap-6">
                     <div>

@@ -7,8 +7,7 @@ use App\Models\ProdutoVariacao;
 
 class WhatsAppService
 {
-    public function __construct(private readonly ConfiguracaoService $configuracoes) {
-    }
+    public function __construct(private readonly ConfiguracaoService $configuracoes) {}
 
     public function link(string $mensagem, ?string $numero = null): ?string
     {

@@ -2,10 +2,11 @@
 
 namespace App\Http\Resources;
 
+use App\Models\Compra;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-/** @mixin \App\Models\Compra */
+/** @mixin Compra */
 class CompraResource extends JsonResource
 {
     /**

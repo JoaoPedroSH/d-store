@@ -12,6 +12,8 @@ use Illuminate\Support\Facades\Storage;
 #[Appends(['url'])]
 class ProdutoImagem extends Model
 {
+    protected $table = 'produto_imagens';
+
     protected function casts(): array
     {
         return [

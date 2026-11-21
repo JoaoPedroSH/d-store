@@ -15,6 +15,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 #[Appends(['rotulo'])]
 class ProdutoVariacao extends Model
 {
+    protected $table = 'produto_variacoes';
+
     protected function casts(): array
     {
         return [

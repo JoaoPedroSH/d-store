@@ -17,10 +17,10 @@ class AdministradorSeeder extends Seeder
         ]);
 
         $usuario = User::query()->firstOrCreate(
-            ['email' => env('ADMIN_EMAIL', 'admin@lemari.store')],
+            ['email' => env('ADMIN_EMAIL', 'admin@demaristore.com.br')],
             [
-                'name' => env('ADMIN_NOME', 'Administração Lemari'),
-                'password' => Hash::make(env('ADMIN_SENHA', 'lemari@2026')),
+                'name' => env('ADMIN_NOME', 'Administração Demari'),
+                'password' => Hash::make(env('ADMIN_SENHA', 'demari@2026')),
                 'email_verified_at' => now(),
             ],
         );

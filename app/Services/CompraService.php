@@ -14,8 +14,7 @@ class CompraService
     public function __construct(
         private readonly EstoqueService $estoque,
         private readonly MovimentacaoService $movimentacoes,
-    ) {
-    }
+    ) {}
 
     /**
      * @param  array{fornecedor_id: int, produto_id?: int|null, variacao_id?: int|null, descricao?: string|null, quantidade: int, custo_unitario: float|string, despesas_adicionais?: float|string|null, condicoes_pagamento?: string|null, valor_pago?: float|string|null, comprada_em: string, observacoes?: string|null}  $dados

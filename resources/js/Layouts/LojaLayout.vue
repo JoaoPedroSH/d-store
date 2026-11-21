@@ -14,7 +14,7 @@ const menuAberto = ref(false);
 const busca = ref('');
 
 const linkContato = computed(() =>
-    linkWhatsApp(loja.value.whatsapp, 'Olá! Vim pelo site da Lemari Store e gostaria de mais informações.'),
+    linkWhatsApp(loja.value.whatsapp, 'Olá! Vim pelo site da Demari Store e gostaria de mais informações.'),
 );
 
 const estiloTema = computed(() => ({

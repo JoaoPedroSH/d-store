@@ -20,15 +20,25 @@ class AutenticacaoController extends Controller
     {
         $credenciais = $request->validate([
             'email' => ['required', 'string', 'email'],
-            'senha' => ['required', 'string'],
+            'senha' => ['nullable', 'string'],
+            'password' => ['nullable', 'string'],
         ], [], [
             'email' => 'e-mail',
             'senha' => 'senha',
+            'password' => 'senha',
         ]);
+
+        $senha = $credenciais['senha'] ?? $credenciais['password'] ?? null;
+
+        if (empty($senha)) {
+            throw ValidationException::withMessages([
+                'password' => 'O campo senha é obrigatório.',
+            ]);
+        }
 
         if (! Auth::attempt([
             'email' => $credenciais['email'],
-            'password' => $credenciais['senha'],
+            'password' => $senha,
         ], $request->boolean('lembrar'))) {
             throw ValidationException::withMessages([
                 'email' => 'E-mail ou senha incorretos.',

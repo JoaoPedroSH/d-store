@@ -15,9 +15,7 @@ use Inertia\Response;
 
 class CategoriaController extends Controller
 {
-    public function __construct(private readonly ImagemService $imagens)
-    {
-    }
+    public function __construct(private readonly ImagemService $imagens) {}
 
     public function index(Request $request): Response
     {
@@ -107,9 +105,6 @@ class CategoriaController extends Controller
             ->with('sucesso', 'Categoria excluída.');
     }
 
-    /**
-     * @return mixed
-     */
     private function categoriasPai(?Categoria $categoriaAtual = null): mixed
     {
         return Categoria::query()

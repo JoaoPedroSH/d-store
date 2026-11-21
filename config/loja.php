@@ -2,8 +2,8 @@
 
 return [
     'padroes' => [
-        'loja_nome' => 'Lemari Store',
-        'loja_titulo' => 'Lemari Store — Moda feminina',
+        'loja_nome' => 'Demari Store',
+        'loja_titulo' => 'Demari Store — Moda feminina',
         'loja_descricao' => 'Roupas fitness, lingerie, moda casual e semijoias selecionadas com cuidado.',
         'loja_whatsapp' => '',
         'loja_email' => '',
@@ -13,7 +13,7 @@ return [
         'loja_tiktok' => '',
         'loja_logo' => 'logo.jpg',
         'loja_favicon' => '',
-        'seo_titulo' => 'Lemari Store — Moda feminina',
+        'seo_titulo' => 'Demari Store — Moda feminina',
         'seo_descricao' => 'Boutique de roupas fitness, lingerie, moda casual e semijoias.',
         'site_cor_fundo' => '#FAF6EF',
         'site_cor_superficie' => '#FFFDF9',

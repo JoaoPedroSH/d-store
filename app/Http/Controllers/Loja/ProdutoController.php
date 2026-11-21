@@ -12,9 +12,7 @@ use Inertia\Response;
 
 class ProdutoController extends Controller
 {
-    public function __construct(private readonly WhatsAppService $whatsApp)
-    {
-    }
+    public function __construct(private readonly WhatsAppService $whatsApp) {}
 
     public function __invoke(string $slug): Response
     {
@@ -24,7 +22,7 @@ class ProdutoController extends Controller
             ->with([
                 'categoria:id,nome,slug',
                 'imagens',
-                'variacoes' => fn ($query) => $query->orderByRaw('tamanho NULLS LAST')->orderBy('id'),
+                'variacoes' => fn ($query) => $query->orderByRaw('CASE WHEN tamanho IS NULL THEN 1 ELSE 0 END, tamanho ASC')->orderBy('id'),
             ])
             ->firstOrFail();
 

@@ -4,16 +4,16 @@ namespace App\Enums;
 
 enum TipoParceiro: string
 {
-    case Fornecedor   = 'fornecedor';
-    case Consignante  = 'consignante';
-    case Ambos        = 'ambos';
+    case Fornecedor = 'fornecedor';
+    case Consignante = 'consignante';
+    case Ambos = 'ambos';
 
     public function rotulo(): string
     {
         return match ($this) {
-            self::Fornecedor  => 'Fornecedor',
+            self::Fornecedor => 'Fornecedor',
             self::Consignante => 'Consignante',
-            self::Ambos       => 'Fornecedor e Consignante',
+            self::Ambos => 'Fornecedor e Consignante',
         };
     }
 

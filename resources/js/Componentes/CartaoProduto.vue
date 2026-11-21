@@ -31,7 +31,7 @@ const inicial = computed(() => {
             <div v-else class="textura-papel padrao-xadrez flex h-full w-full flex-col items-center justify-center gap-2">
                 <span class="font-titulos text-7xl leading-none font-semibold text-marca/30">{{ inicial }}</span>
                 <span class="text-[9px] font-bold tracking-[0.24em] text-texto-suave/70 uppercase">
-                    {{ produto.categoria?.nome ?? 'Lemari' }}
+                    {{ produto.categoria?.nome ?? 'Demari' }}
                 </span>
             </div>
 
@@ -55,7 +55,7 @@ const inicial = computed(() => {
 
         <div class="mt-4">
             <p class="text-[9px] font-bold tracking-[0.2em] text-texto-suave uppercase">
-                {{ produto.categoria?.nome ?? 'Seleção Lemari' }}
+                {{ produto.categoria?.nome ?? 'Seleção Demari' }}
             </p>
             <h3 class="mt-1 line-clamp-2 font-titulos text-xl leading-snug font-semibold text-texto transition group-hover:text-marca-escura">
                 {{ produto.nome }}

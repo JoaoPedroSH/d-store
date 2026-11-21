@@ -7,7 +7,6 @@ use App\Http\Requests\SalvarConfiguracaoRequest;
 use App\Services\ConfiguracaoService;
 use App\Services\ImagemService;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -17,8 +16,7 @@ class ConfiguracaoController extends Controller
     public function __construct(
         private readonly ConfiguracaoService $configuracoes,
         private readonly ImagemService $imagens,
-    ) {
-    }
+    ) {}
 
     public function index(): Response
     {

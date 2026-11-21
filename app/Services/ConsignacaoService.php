@@ -11,8 +11,7 @@ use Illuminate\Validation\ValidationException;
 
 class ConsignacaoService
 {
-    public function __construct(private readonly EstoqueService $estoque) {
-    }
+    public function __construct(private readonly EstoqueService $estoque) {}
 
     /**
      * @param  array{fornecedor_id: int, produto_id?: int|null, variacao_id?: int|null, descricao?: string|null, quantidade_entregue: int, percentual_comissao: float|string, entregue_em: string, observacoes?: string|null}  $dados

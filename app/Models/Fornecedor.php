@@ -26,6 +26,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 #[Appends(['nome_exibicao'])]
 class Fornecedor extends Model
 {
+    protected $table = 'fornecedores';
+
     protected function casts(): array
     {
         return [

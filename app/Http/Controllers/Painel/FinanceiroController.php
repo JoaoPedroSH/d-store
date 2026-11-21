@@ -13,9 +13,7 @@ use Inertia\Response;
 
 class FinanceiroController extends Controller
 {
-    public function __construct(private readonly IndicadoresService $indicadores)
-    {
-    }
+    public function __construct(private readonly IndicadoresService $indicadores) {}
 
     public function __invoke(Request $request): Response
     {
@@ -35,8 +33,8 @@ class FinanceiroController extends Controller
 
         $totais = (clone $consulta)
             ->reorder()
-            ->selectRaw("COALESCE(SUM(CASE WHEN valor > 0 THEN valor ELSE 0 END), 0) as entradas")
-            ->selectRaw("COALESCE(SUM(CASE WHEN valor < 0 THEN valor ELSE 0 END), 0) as saidas")
+            ->selectRaw('COALESCE(SUM(CASE WHEN valor > 0 THEN valor ELSE 0 END), 0) as entradas')
+            ->selectRaw('COALESCE(SUM(CASE WHEN valor < 0 THEN valor ELSE 0 END), 0) as saidas')
             ->selectRaw('COALESCE(SUM(valor), 0) as saldo')
             ->first();
 

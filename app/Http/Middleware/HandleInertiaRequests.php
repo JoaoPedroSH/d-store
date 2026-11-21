@@ -15,8 +15,7 @@ class HandleInertiaRequests extends Middleware
     public function __construct(
         private readonly ConfiguracaoService $configuracoes,
         private readonly ImagemService $imagens,
-    ) {
-    }
+    ) {}
 
     public function version(Request $request): ?string
     {

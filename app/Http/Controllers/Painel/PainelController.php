@@ -15,9 +15,7 @@ use Inertia\Response;
 
 class PainelController extends Controller
 {
-    public function __construct(private readonly IndicadoresService $indicadores)
-    {
-    }
+    public function __construct(private readonly IndicadoresService $indicadores) {}
 
     public function __invoke(): Response
     {

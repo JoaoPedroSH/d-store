@@ -13,9 +13,7 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class RelatorioController extends Controller
 {
-    public function __construct(private readonly IndicadoresService $indicadores)
-    {
-    }
+    public function __construct(private readonly IndicadoresService $indicadores) {}
 
     public function index(Request $request): Response
     {

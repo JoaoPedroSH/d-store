@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Categoria;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
 
 class CategoriaSeeder extends Seeder
 {
@@ -61,13 +62,13 @@ class CategoriaSeeder extends Seeder
             unset($dadosCategoria['filhos']);
 
             $categoria = Categoria::query()->firstOrCreate(
-                ['slug' => \Illuminate\Support\Str::slug($dadosCategoria['nome'])],
+                ['slug' => Str::slug($dadosCategoria['nome'])],
                 [...$dadosCategoria, 'ativo' => true],
             );
 
             foreach ($filhos as $dadosFilho) {
                 Categoria::query()->firstOrCreate(
-                    ['slug' => \Illuminate\Support\Str::slug($dadosFilho['nome'])],
+                    ['slug' => Str::slug($dadosFilho['nome'])],
                     [
                         ...$dadosFilho,
                         'categoria_pai_id' => $categoria->getKey(),

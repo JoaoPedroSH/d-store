@@ -20,8 +20,7 @@ class VendaService
         private readonly EstoqueService $estoque,
         private readonly NegociacaoService $negociacoes,
         private readonly MovimentacaoService $movimentacoes,
-    ) {
-    }
+    ) {}
 
     /**
      * @param  array{negociacao_id?: int|null, cliente_id?: int|null, produto_id: int, variacao_id?: int|null, consignacao_id?: int|null, preco_venda: float|string, desconto?: float|string, despesas_adicionais?: float|string, percentual_comissao?: float|string|null, vendida_em?: string|null, observacoes_pagamento?: string|null}  $dados
@@ -74,7 +73,9 @@ class VendaService
                 'repasse_consignante' => $calculo->repasseConsignante,
                 'despesas_adicionais' => $dados['despesas_adicionais'] ?? 0,
                 'lucro' => $calculo->lucro,
-                'status_repasse' => StatusRepasse::Pendente->value,
+                'status_repasse' => $produto->tipo_aquisicao === TipoAquisicao::Consignado
+                    ? StatusRepasse::Pendente->value
+                    : StatusRepasse::Pago->value,
                 'observacoes_pagamento' => $dados['observacoes_pagamento'] ?? null,
                 'vendida_em' => $dados['vendida_em'] ?? now(),
             ]);

@@ -6,7 +6,7 @@
         <meta name="csrf-token" content="{{ csrf_token() }}">
         <meta name="theme-color" content="#faf6ef">
 
-        <title inertia>{{ config('app.name', 'Lemari Store') }}</title>
+        <title inertia>{{ config('app.name', 'Demari Store') }}</title>
 
         {{ Vite::fonts() }}
         @vite(['resources/css/app.css', 'resources/js/app.js'])

@@ -10,6 +10,5 @@ final readonly class CalculoVenda
         public float $valorComissao,
         public float $repasseConsignante,
         public float $lucro,
-    ) {
-    }
+    ) {}
 }

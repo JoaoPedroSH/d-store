@@ -18,9 +18,7 @@ use Inertia\Response;
 
 class ConsignacaoController extends Controller
 {
-    public function __construct(private readonly ConsignacaoService $consignacoes)
-    {
-    }
+    public function __construct(private readonly ConsignacaoService $consignacoes) {}
 
     public function index(Request $request): Response
     {
