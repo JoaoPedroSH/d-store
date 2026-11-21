@@ -1,0 +1,17 @@
+{
+    "mcpServers": {
+        "lerd": {
+            "args": [
+                "mcp"
+            ],
+            "command": "lerd"
+        },
+        "laravel-boost": {
+            "command": "/usr/local/bin/php",
+            "args": [
+                "/home/jp/Documentos/Projetos/d-store/artisan",
+                "boost:mcp"
+            ]
+        }
+    }
+}

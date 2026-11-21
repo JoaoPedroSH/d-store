@@ -1,0 +1,262 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../js/**/*.vue';
+
+@theme {
+    --font-titulos: var(--fonte-titulos-escolhida, var(--font-cormorant-garamond)), 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+    --font-texto: var(--fonte-texto-escolhida, var(--font-manrope)), 'Manrope', 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-display: var(--font-playfair-display), 'Playfair Display', Georgia, serif;
+    --font-inter: var(--font-inter), 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+    --color-fundo: var(--cor-fundo);
+    --color-superficie: var(--cor-superficie);
+    --color-marca: var(--cor-primaria);
+    --color-marca-escura: var(--cor-primaria-escura);
+    --color-destaque: var(--cor-destaque);
+    --color-texto: var(--cor-texto);
+    --color-texto-suave: var(--cor-texto-suave);
+    --color-menu: var(--cor-menu);
+    --color-borda: #e9dfd0;
+    --color-borda-forte: #d8c8b0;
+    --color-perigo: #a23b3b;
+    --color-sucesso: #3f7a52;
+    --color-aviso: #b07a2a;
+}
+
+:root {
+    --cor-fundo: #faf6ef;
+    --cor-superficie: #fffdf9;
+    --cor-primaria: #b08d57;
+    --cor-primaria-escura: #8c6d3f;
+    --cor-destaque: #d9c3a0;
+    --cor-texto: #4a3728;
+    --cor-texto-suave: #7a6553;
+    --cor-menu: #2f251d;
+    --fonte-titulos-escolhida: var(--font-cormorant-garamond);
+    --fonte-texto-escolhida: var(--font-manrope);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    font-family: var(--font-texto);
+    -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+    background-color: color-mix(in srgb, var(--cor-destaque) 70%, white);
+    color: var(--cor-texto);
+}
+
+@layer components {
+    .campo {
+        @apply w-full rounded-xl border border-borda bg-white px-4 py-2.5 text-sm text-texto shadow-[0_1px_2px_rgba(74,55,40,0.04)] transition outline-none placeholder:text-texto-suave/50 focus:border-marca focus:ring-2 focus:ring-destaque/60 disabled:cursor-not-allowed disabled:bg-stone-100;
+    }
+
+    .campo-erro {
+        @apply border-perigo/60 focus:border-perigo focus:ring-perigo/15;
+    }
+
+    .rotulo {
+        @apply mb-1.5 block text-[11px] font-bold tracking-[0.16em] text-texto-suave uppercase;
+    }
+
+    .texto-ajuda {
+        @apply mt-1 text-xs leading-relaxed text-texto-suave;
+    }
+
+    .texto-erro {
+        @apply mt-1 text-xs font-medium text-perigo;
+    }
+
+    .botao {
+        @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold tracking-wide transition duration-200 disabled:cursor-not-allowed disabled:opacity-50;
+    }
+
+    .botao-primario {
+        @apply border border-transparent bg-marca text-white shadow-[0_10px_24px_-16px_var(--cor-primaria-escura)] hover:bg-marca-escura;
+    }
+
+    .botao-contorno {
+        @apply border border-borda-forte bg-white/80 text-texto hover:border-marca hover:text-marca-escura;
+    }
+
+    .botao-escuro {
+        @apply border border-transparent bg-menu text-[#f7efe2] hover:bg-[#433528];
+    }
+
+    .botao-perigo {
+        @apply border border-transparent bg-perigo text-white hover:bg-[#8b3131];
+    }
+
+    .botao-sutil {
+        @apply border border-transparent text-texto-suave hover:bg-black/5 hover:text-texto;
+    }
+
+    .botao-pequeno {
+        @apply px-3.5 py-1.5 text-xs;
+    }
+
+    .cartao {
+        @apply rounded-2xl border border-borda bg-superficie shadow-[0_22px_50px_-42px_rgba(74,55,40,0.6)];
+    }
+
+    .cartao-liso {
+        @apply rounded-2xl border border-borda bg-white/70;
+    }
+
+    .tabela {
+        @apply w-full border-collapse text-left text-sm;
+    }
+
+    .tabela thead th {
+        @apply border-b border-borda bg-[#fbf7f0] px-4 py-3 text-[10px] font-bold tracking-[0.14em] text-texto-suave uppercase;
+    }
+
+    .tabela tbody td {
+        @apply border-b border-borda/70 px-4 py-3.5 align-middle;
+    }
+
+    .tabela tbody tr:last-child td {
+        @apply border-b-0;
+    }
+
+    .tabela tbody tr {
+        @apply transition-colors hover:bg-[#faf5ec];
+    }
+
+    .etiqueta {
+        @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-bold tracking-[0.1em] uppercase;
+    }
+
+    .etiqueta-verde {
+        @apply bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200/70 ring-inset;
+    }
+
+    .etiqueta-amarelo {
+        @apply bg-amber-50 text-amber-700 ring-1 ring-amber-200/70 ring-inset;
+    }
+
+    .etiqueta-laranja {
+        @apply bg-orange-50 text-orange-700 ring-1 ring-orange-200/70 ring-inset;
+    }
+
+    .etiqueta-azul {
+        @apply bg-sky-50 text-sky-700 ring-1 ring-sky-200/70 ring-inset;
+    }
+
+    .etiqueta-cinza {
+        @apply bg-stone-100 text-stone-600 ring-1 ring-stone-200 ring-inset;
+    }
+
+    .etiqueta-vermelho {
+        @apply bg-red-50 text-red-700 ring-1 ring-red-200/70 ring-inset;
+    }
+
+    .etiqueta-dourada {
+        @apply bg-[#f7eedf] text-[#8c6d3f] ring-1 ring-[#e6d3b5] ring-inset;
+    }
+
+    .link-sutil {
+        @apply text-texto-suave underline decoration-borda-forte decoration-1 underline-offset-4 transition hover:text-marca-escura hover:decoration-marca;
+    }
+
+    .separador {
+        @apply h-px w-full bg-borda;
+    }
+
+    .titulo-pagina {
+        @apply font-titulos text-3xl leading-tight font-semibold tracking-tight text-texto sm:text-4xl;
+    }
+
+    .subtitulo-pagina {
+        @apply mt-2 max-w-2xl text-sm leading-relaxed text-texto-suave;
+    }
+}
+
+@keyframes surgir {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animar-surgir {
+    animation: surgir 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes flutuar {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+.animar-flutuar {
+    animation: flutuar 5s ease-in-out infinite;
+}
+
+.textura-papel {
+    background-image:
+        radial-gradient(circle at 20% 10%, rgba(255, 255, 255, 0.9), transparent 45%),
+        radial-gradient(circle at 80% 90%, rgba(217, 195, 160, 0.22), transparent 50%);
+}
+
+.borda-dourada {
+    border-image: linear-gradient(135deg, #e7d3b2, #b08d57, #e7d3b2) 1;
+}
+
+.padrao-xadrez {
+    background-image:
+        linear-gradient(45deg, rgba(176, 141, 87, 0.07) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(176, 141, 87, 0.07) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(176, 141, 87, 0.07) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(176, 141, 87, 0.07) 75%);
+    background-size: 22px 22px;
+    background-position:
+        0 0,
+        0 11px,
+        11px -11px,
+        -11px 0;
+}
+
+.rolagem-fina {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(176, 141, 87, 0.35) transparent;
+}
+
+.rolagem-fina::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.rolagem-fina::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background-color: rgba(176, 141, 87, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
