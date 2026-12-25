@@ -72,13 +72,13 @@ function submeter() {
             descricao="Adicione novas peças ao estoque próprio e controle contas a pagar."
         >
             <template #acoes>
-                <Link href="/painel/compras" class="botao-secundario text-xs">
+                <Link href="/painel/compras" class="botao botao-contorno">
                     ← Voltar às compras
                 </Link>
             </template>
         </CabecalhoPagina>
 
-        <div class="rounded-3xl border border-borda bg-superficie p-8 shadow-sm max-w-4xl">
+        <div class="cartao painel-bloco max-w-4xl">
             <form class="space-y-6" @submit.prevent="submeter">
                 <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                     <div>
@@ -87,14 +87,14 @@ function submeter() {
                             v-model="form.fornecedor_id"
                             required
                             class="campo"
-                            :class="{ 'border-red-500': form.errors.fornecedor_id }"
+                            :class="{ 'campo-erro': form.errors.fornecedor_id }"
                         >
                             <option value="">Selecione o fornecedor</option>
                             <option v-for="f in fornecedores" :key="f.id" :value="f.id">
                                 {{ f.nome_fantasia || f.nome }}
                             </option>
                         </select>
-                        <p v-if="form.errors.fornecedor_id" class="mensagem-erro">{{ form.errors.fornecedor_id }}</p>
+                        <p v-if="form.errors.fornecedor_id" class="texto-erro">{{ form.errors.fornecedor_id }}</p>
                     </div>
 
                     <div>
@@ -125,9 +125,9 @@ function submeter() {
                             required
                             placeholder="Ex: Lote de 20 tops fitness coleção outono..."
                             class="campo"
-                            :class="{ 'border-red-500': form.errors.descricao }"
+                            :class="{ 'campo-erro': form.errors.descricao }"
                         />
-                        <p v-if="form.errors.descricao" class="mensagem-erro">{{ form.errors.descricao }}</p>
+                        <p v-if="form.errors.descricao" class="texto-erro">{{ form.errors.descricao }}</p>
                     </div>
 
                     <div>
@@ -230,13 +230,13 @@ function submeter() {
                     </div>
                 </div>
 
-                <div class="flex items-center justify-end gap-3 pt-4 border-t border-borda/60">
-                    <Link href="/painel/compras" class="botao-secundario">
+                <div class="acoes-formulario">
+                    <Link href="/painel/compras" class="botao botao-contorno">
                         Cancelar
                     </Link>
                     <button
                         type="submit"
-                        class="botao px-8 py-2.5"
+                        class="botao botao-primario"
                         :disabled="form.processing"
                     >
                         <Icone nome="check" :tamanho="16" />

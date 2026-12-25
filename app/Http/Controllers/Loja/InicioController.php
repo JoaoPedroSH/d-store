@@ -5,47 +5,40 @@ namespace App\Http\Controllers\Loja;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\ProdutoResumoResource;
 use App\Models\Banner;
-use App\Models\Categoria;
 use App\Models\Produto;
+use App\Services\ConfiguracaoService;
+use App\Services\ImagemService;
 use Inertia\Inertia;
 use Inertia\Response;
 
 class InicioController extends Controller
 {
-    public function __invoke(): Response
+    public function __invoke(ConfiguracaoService $configuracoes, ImagemService $imagens): Response
     {
         $banners = Banner::query()
             ->ativos()
             ->get(['id', 'titulo', 'subtitulo', 'imagem', 'link', 'ordem']);
 
-        $categorias = Categoria::query()
-            ->ativas()
-            ->raizes()
-            ->withCount(['produtos' => fn ($query) => $query->publicados()])
-            ->orderBy('ordem')
-            ->orderBy('nome')
-            ->get(['id', 'nome', 'slug', 'descricao', 'imagem']);
-
         $destaques = Produto::query()
             ->publicados()
             ->destaques()
-            ->with(['categoria:id,nome,slug', 'imagens'])
             ->latest()
             ->limit(8)
             ->get();
 
         $novidades = Produto::query()
             ->publicados()
-            ->with(['categoria:id,nome,slug', 'imagens'])
             ->latest()
             ->limit(8)
             ->get();
 
+        $destaques->concat($novidades)->load(['categoria:id,nome,slug', 'imagens']);
+
         return Inertia::render('Loja/Inicio', [
             'banners' => $banners,
-            'categorias' => $categorias,
-            'destaques' => ProdutoResumoResource::collection($destaques),
-            'novidades' => ProdutoResumoResource::collection($novidades),
+            'midia_url' => $imagens->url($configuracoes->obter('loja_midia_universo')),
+            'destaques' => ProdutoResumoResource::collection($destaques)->resolve(),
+            'novidades' => ProdutoResumoResource::collection($novidades)->resolve(),
         ]);
     }
 }

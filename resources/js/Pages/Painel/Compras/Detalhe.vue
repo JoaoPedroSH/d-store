@@ -45,22 +45,22 @@ function registrarPagamento() {
                 <button
                     v-if="compra.valor_pendente > 0"
                     type="button"
-                    class="botao"
+                    class="botao botao-primario"
                     @click="modalPagamentoAberto = true"
                 >
                     <Icone nome="mais" :tamanho="16" />
                     <span>Lançar Pagamento</span>
                 </button>
-                <Link href="/painel/compras" class="botao-secundario text-xs">
+                <Link href="/painel/compras" class="botao botao-contorno">
                     ← Voltar às compras
                 </Link>
             </template>
         </CabecalhoPagina>
 
         <div class="grid gap-6 lg:grid-cols-3">
-            <div class="lg:col-span-2 rounded-3xl border border-borda bg-superficie p-8 shadow-sm space-y-6">
+            <div class="lg:col-span-2 cartao painel-bloco space-y-6">
                 <div>
-                    <h2 class="font-titulos text-xl font-semibold text-texto pb-2 border-b border-borda/60">
+                    <h2 class="titulo-secao titulo-dividido">
                         Dados do Lote e Fornecedor
                     </h2>
 
@@ -107,7 +107,7 @@ function registrarPagamento() {
 
                 <!-- Detalhamento de Valores -->
                 <div class="border-t border-borda/60 pt-6">
-                    <h3 class="font-titulos text-lg font-semibold text-texto mb-4">
+                    <h3 class="titulo-secao mb-4">
                         Valores e Quitação
                     </h3>
 
@@ -144,8 +144,8 @@ function registrarPagamento() {
 
             <!-- Coluna Lateral: Status & Lançamentos -->
             <div class="space-y-6">
-                <div class="rounded-3xl border border-borda bg-superficie p-6 shadow-sm space-y-4">
-                    <h3 class="font-titulos text-lg font-semibold text-texto border-b border-borda/60 pb-2">
+                <div class="cartao painel-bloco space-y-4">
+                    <h3 class="titulo-secao titulo-dividido">
                         Situação da Conta
                     </h3>
 
@@ -166,7 +166,7 @@ function registrarPagamento() {
                     <button
                         v-if="compra.valor_pendente > 0"
                         type="button"
-                        class="botao w-full justify-center text-xs py-2.5"
+                        class="botao botao-primario w-full"
                         @click="modalPagamentoAberto = true"
                     >
                         Registrar Pagamento
@@ -174,8 +174,8 @@ function registrarPagamento() {
                 </div>
 
                 <!-- Histórico de Movimentações -->
-                <div class="rounded-3xl border border-borda bg-superficie p-6 shadow-sm space-y-4">
-                    <h3 class="font-titulos text-lg font-semibold text-texto border-b border-borda/60 pb-2">
+                <div class="cartao painel-bloco space-y-4">
+                    <h3 class="titulo-secao titulo-dividido">
                         Saídas do Caixa Registradas
                     </h3>
 
@@ -189,7 +189,7 @@ function registrarPagamento() {
                                 <span class="font-medium text-texto">{{ mov.descricao }}</span>
                                 <span class="font-bold text-amber-800">-{{ moeda(mov.valor) }}</span>
                             </div>
-                            <span class="text-[10px] text-texto-suave block mt-1">{{ mov.criado_em }}</span>
+                            <span class="text-xs text-texto-suave block mt-1">{{ mov.criado_em }}</span>
                         </div>
                     </div>
                     <p v-else class="text-xs text-texto-suave">Nenhum pagamento registrado no caixa ainda.</p>
@@ -203,14 +203,14 @@ function registrarPagamento() {
             class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
         >
             <div class="w-full max-w-md rounded-3xl border border-borda bg-white p-6 shadow-2xl">
-                <h3 class="font-titulos text-xl font-semibold text-texto">Lançar Pagamento a Fornecedor</h3>
+                <h3 class="titulo-secao">Lançar Pagamento a Fornecedor</h3>
                 <p class="text-xs text-texto-suave mt-1">
                     {{ compra.fornecedor?.nome }} • Saldo pendente: {{ moeda(compra.valor_pendente) }}
                 </p>
 
                 <form class="mt-4 space-y-4" @submit.prevent="registrarPagamento">
                     <div>
-                        <label class="rotulo text-xs">Valor do Pagamento (R$) *</label>
+                        <label class="rotulo">Valor do Pagamento (R$) *</label>
                         <input
                             v-model.number="formPagamento.valor"
                             type="number"
@@ -223,7 +223,7 @@ function registrarPagamento() {
                     </div>
 
                     <div>
-                        <label class="rotulo text-xs">Observações / Comprovante</label>
+                        <label class="rotulo">Observações / Comprovante</label>
                         <input
                             v-model="formPagamento.observacoes"
                             type="text"
@@ -235,14 +235,14 @@ function registrarPagamento() {
                     <div class="mt-6 flex items-center justify-end gap-3 pt-3 border-t border-borda/60">
                         <button
                             type="button"
-                            class="botao-secundario text-xs"
+                            class="botao botao-contorno"
                             @click="modalPagamentoAberto = false"
                         >
                             Cancelar
                         </button>
                         <button
                             type="submit"
-                            class="botao text-xs"
+                            class="botao botao-primario"
                             :disabled="formPagamento.processing"
                         >
                             Confirmar Pagamento

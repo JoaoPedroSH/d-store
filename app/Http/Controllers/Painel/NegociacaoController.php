@@ -30,7 +30,7 @@ class NegociacaoController extends Controller
 
         return Inertia::render('Painel/Negociacoes/Index', [
             'negociacoes' => Negociacao::query()
-                ->with(['produto:id,nome,sku,preco_venda', 'produto.imagens', 'variacao', 'cliente:id,nome,telefone,whatsapp', 'venda'])
+                ->with(['produto:id,nome,sku,preco_venda,preco_promocional', 'produto.imagens', 'variacao', 'cliente:id,nome,telefone,whatsapp', 'venda'])
                 ->busca($filtros['busca'] ?? null)
                 ->when($filtros['status'] ?? null, fn (Builder $query, $status) => $query->where('status', $status))
                 ->latest()
@@ -72,7 +72,7 @@ class NegociacaoController extends Controller
 
     public function edit(Negociacao $negociacao): Response
     {
-        $negociacao->load(['produto:id,nome,sku,preco_venda', 'produto.imagens', 'variacao', 'cliente:id,nome,telefone', 'venda', 'historicos.usuario']);
+        $negociacao->load(['produto:id,nome,sku,preco_venda,preco_promocional', 'produto.imagens', 'variacao', 'cliente:id,nome,telefone', 'venda', 'historicos.usuario']);
 
         return Inertia::render('Painel/Negociacoes/Formulario', [
             'negociacao' => (new NegociacaoResource($negociacao))->resolve(),
@@ -117,7 +117,7 @@ class NegociacaoController extends Controller
                     'id' => $produto->getKey(),
                     'nome' => $produto->nome,
                     'sku' => $produto->sku,
-                    'preco_venda' => (float) $produto->preco_venda,
+                    'preco_venda' => $produto->precoAtual(),
                     'estoque' => (int) $produto->estoque,
                     'status' => $produto->status->rotulo(),
                     'imagem_url' => ($produto->imagens->firstWhere('capa', true) ?? $produto->imagens->first())?->url,

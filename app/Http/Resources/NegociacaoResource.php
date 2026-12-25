@@ -20,7 +20,7 @@ class NegociacaoResource extends JsonResource
                 'id' => $this->produto->getKey(),
                 'nome' => $this->produto->nome,
                 'sku' => $this->produto->sku,
-                'preco_venda' => (float) $this->produto->preco_venda,
+                'preco_venda' => $this->produto->precoAtual(),
                 'imagem_url' => $this->produto->relationLoaded('imagens')
                     ? ($this->produto->imagens->firstWhere('capa', true) ?? $this->produto->imagens->first())?->url
                     : null,

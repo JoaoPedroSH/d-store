@@ -74,19 +74,19 @@ function submeter() {
                 <Link
                     v-if="isEdicao && negociacao.status !== 'vendido'"
                     :href="`/painel/vendas/criar?negociacao_id=${negociacao.id}`"
-                    class="botao"
+                    class="botao botao-primario"
                 >
                     <Icone nome="vendas" :tamanho="16" />
                     <span>Concluir Venda</span>
                 </Link>
-                <Link href="/painel/negociacoes" class="botao-secundario text-xs">
+                <Link href="/painel/negociacoes" class="botao botao-contorno">
                     ← Voltar às negociações
                 </Link>
             </template>
         </CabecalhoPagina>
 
         <div class="grid gap-8 lg:grid-cols-3">
-            <div class="lg:col-span-2 rounded-3xl border border-borda bg-superficie p-8 shadow-sm">
+            <div class="lg:col-span-2 cartao painel-bloco">
                 <form class="space-y-6" @submit.prevent="submeter">
                     <div>
                         <label class="rotulo">Cliente Interessado *</label>
@@ -94,14 +94,14 @@ function submeter() {
                             v-model="form.cliente_id"
                             required
                             class="campo"
-                            :class="{ 'border-red-500': form.errors.cliente_id }"
+                            :class="{ 'campo-erro': form.errors.cliente_id }"
                         >
                             <option value="">Selecione o cliente</option>
                             <option v-for="c in clientes" :key="c.id" :value="c.id">
                                 {{ c.nome }} ({{ c.whatsapp || c.telefone || 'Sem telefone' }})
                             </option>
                         </select>
-                        <p v-if="form.errors.cliente_id" class="mensagem-erro">{{ form.errors.cliente_id }}</p>
+                        <p v-if="form.errors.cliente_id" class="texto-erro">{{ form.errors.cliente_id }}</p>
                     </div>
 
                     <div>
@@ -110,14 +110,14 @@ function submeter() {
                             v-model="form.produto_id"
                             required
                             class="campo"
-                            :class="{ 'border-red-500': form.errors.produto_id }"
+                            :class="{ 'campo-erro': form.errors.produto_id }"
                         >
                             <option value="">Selecione o produto</option>
                             <option v-for="p in produtos" :key="p.id" :value="p.id">
                                 {{ p.nome }} — {{ moeda(p.preco_venda) }} (Estoque: {{ p.estoque }})
                             </option>
                         </select>
-                        <p v-if="form.errors.produto_id" class="mensagem-erro">{{ form.errors.produto_id }}</p>
+                        <p v-if="form.errors.produto_id" class="texto-erro">{{ form.errors.produto_id }}</p>
                     </div>
 
                     <div v-if="produtoSelecionado && produtoSelecionado.variacoes && produtoSelecionado.variacoes.length > 0">
@@ -125,7 +125,7 @@ function submeter() {
                         <select
                             v-model="form.variacao_id"
                             class="campo"
-                            :class="{ 'border-red-500': form.errors.variacao_id }"
+                            :class="{ 'campo-erro': form.errors.variacao_id }"
                         >
                             <option value="">Selecione a variação</option>
                             <option v-for="v in produtoSelecionado.variacoes" :key="v.id" :value="v.id">
@@ -165,13 +165,13 @@ function submeter() {
                         />
                     </div>
 
-                    <div class="flex items-center justify-end gap-3 pt-4 border-t border-borda/60">
-                        <Link href="/painel/negociacoes" class="botao-secundario">
+                    <div class="acoes-formulario">
+                        <Link href="/painel/negociacoes" class="botao botao-contorno">
                             Cancelar
                         </Link>
                         <button
                             type="submit"
-                            class="botao px-6 py-2.5"
+                            class="botao botao-primario"
                             :disabled="form.processing"
                         >
                             <Icone nome="check" :tamanho="16" />
@@ -183,8 +183,8 @@ function submeter() {
 
             <!-- Coluna Lateral: Histórico de Alterações de Status -->
             <div class="space-y-6">
-                <div v-if="isEdicao && negociacao?.historicos?.length > 0" class="rounded-3xl border border-borda bg-superficie p-6 shadow-sm">
-                    <h3 class="font-titulos text-lg font-semibold text-texto mb-4 pb-2 border-b border-borda/60">
+                <div v-if="isEdicao && negociacao?.historicos?.length > 0" class="cartao painel-bloco">
+                    <h3 class="titulo-secao titulo-dividido mb-4">
                         Linha do Tempo
                     </h3>
 
@@ -201,7 +201,7 @@ function submeter() {
                             <p v-if="h.observacao" class="text-xs text-texto-suave mt-0.5">
                                 "{{ h.observacao }}"
                             </p>
-                            <p class="text-[10px] text-texto-suave/80 mt-1">
+                            <p class="text-xs text-texto-suave/80 mt-1">
                                 {{ h.usuario_nome }} • {{ h.criado_em }}
                             </p>
                         </div>

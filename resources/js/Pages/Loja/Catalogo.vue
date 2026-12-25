@@ -15,10 +15,7 @@ const props = defineProps({
         type: Object,
         required: true,
     },
-    categorias: {
-        type: Array,
-        default: () => [],
-    },
+
     filtros: {
         type: Object,
         default: () => ({ busca: '', categoria: '', ordenar: 'recentes' }),
@@ -30,10 +27,12 @@ const props = defineProps({
 });
 
 const page = usePage();
+const categorias = computed(() => page.props.categorias_loja ?? []);
 const loja = computed(() => page.props.loja ?? {});
 
 const busca = ref(props.filtros.busca ?? '');
 const filtros = reactive({
+    destaques: props.filtros.destaques,
     busca: props.filtros.busca ?? '',
     categoria: props.filtros.categoria ?? '',
     ordenar: props.filtros.ordenar ?? 'recentes',
@@ -53,6 +52,7 @@ const ordenacoes = [
 function filtrar() {
     filtros.busca = busca.value;
     router.get('/catalogo', {
+        destaques: filtros.destaques ? 1 : undefined,
         busca: filtros.busca || undefined,
         categoria: filtros.categoria || undefined,
         ordenar: filtros.ordenar !== 'recentes' ? filtros.ordenar : undefined,
@@ -64,11 +64,12 @@ function filtrar() {
 }
 
 function selecionarCategoria(slug) {
-    filtros.categoria = filtros.categoria === slug ? '' : slug;
+    filtros.categoria = slug;
     filtrar();
 }
 
 function limpar() {
+    filtros.destaques = false;
     busca.value = '';
     filtros.busca = '';
     filtros.categoria = '';
@@ -79,6 +80,7 @@ function limpar() {
 watch(
     () => props.filtros,
     (novos) => {
+        filtros.destaques = novos.destaques;
         busca.value = novos.busca ?? '';
         filtros.busca = novos.busca ?? '';
         filtros.categoria = novos.categoria ?? '';
@@ -89,7 +91,7 @@ watch(
 
 <template>
     <div>
-        <Head :title="categoria_selecionada?.nome ?? 'Catálogo'" />
+        <Head :title="filtros.destaques ? 'Peças em destaque' : categoria_selecionada?.nome ?? 'Catálogo'" />
 
         <section class="border-b border-borda/70 bg-[#fbf7f0]">
             <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
@@ -100,14 +102,14 @@ watch(
                 <div class="mt-4 flex flex-wrap items-end justify-between gap-6">
                     <div>
                         <h1 class="font-titulos text-5xl leading-none font-semibold tracking-tight text-texto sm:text-6xl">
-                            {{ categoria_selecionada?.nome ?? 'Nosso catálogo' }}
+                            {{ filtros.destaques ? 'Peças em destaque' : categoria_selecionada?.nome ?? 'Nosso catálogo' }}
                         </h1>
                         <p class="mt-4 max-w-2xl text-sm leading-relaxed text-texto-suave">
                             {{ categoria_selecionada?.descricao || 'Peças selecionadas com carinho: fitness, lingerie, moda casual e semijoias para todos os momentos.' }}
                         </p>
                     </div>
                     <p class="text-[10px] font-bold tracking-[0.16em] text-texto-suave uppercase">
-                        {{ produtos.meta?.total ?? 0 }} peça{{ (produtos.meta?.total ?? 0) === 1 ? '' : 's' }} encontrada{{ (produtos.meta?.total ?? 0) === 1 ? '' : 's' }}
+                        {{ produtos.total ?? 0 }} peça{{ (produtos.total ?? 0) === 1 ? '' : 's' }} encontrada{{ (produtos.total ?? 0) === 1 ? '' : 's' }}
                     </p>
                 </div>
             </div>
@@ -128,28 +130,33 @@ watch(
                                 Todas as peças
                                 <span class="text-[10px] opacity-70">{{ categorias.reduce((total, categoria) => total + (categoria.produtos_count ?? 0), 0) }}</span>
                             </button>
-                            <template v-for="categoria in categorias" :key="categoria.id">
+                            <div v-for="categoria in categorias" :key="categoria.id" class="group">
                                 <button
                                     type="button"
-                                    class="flex items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm transition"
+                                    class="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm transition"
                                     :class="filtros.categoria === categoria.slug ? 'bg-menu font-semibold text-white' : 'text-texto-suave hover:bg-[#f5ecdf] hover:text-texto'"
                                     @click="selecionarCategoria(categoria.slug)"
                                 >
                                     {{ categoria.nome }}
                                     <span class="text-[10px] opacity-70">{{ categoria.produtos_count ?? 0 }}</span>
                                 </button>
-                                <div v-if="filtros.categoria === categoria.slug && categoria.filhos?.length" class="ml-3 grid gap-0.5 border-l border-borda pl-3">
+                                <div v-if="categoria.filhos?.length"
+                                    class="ml-3 gap-0.5 border-l border-borda pl-3 group-hover:grid group-focus-within:grid [@media(hover:none)]:grid"
+                                    :class="filtros.categoria === categoria.slug || categoria.filhos.some(f => f.slug === filtros.categoria) ? 'grid' : 'hidden'"
+                                >
                                     <button
                                         v-for="filho in categoria.filhos"
                                         :key="filho.id"
                                         type="button"
                                         class="rounded-lg px-2 py-1.5 text-left text-xs text-texto-suave transition hover:text-marca-escura"
-                                        @click="busca = ''; filtros.busca = ''; router.get('/catalogo', { categoria: filho.slug, ordenar: filtros.ordenar !== 'recentes' ? filtros.ordenar : undefined }, { preserveState: true, preserveScroll: true, replace: true })"
+                                        :aria-pressed="filtros.categoria === filho.slug"
+                                        :class="{ 'bg-fundo font-bold text-marca-escura': filtros.categoria === filho.slug }"
+                                        @click="selecionarCategoria(filho.slug)"
                                     >
                                         {{ filho.nome }} <span class="opacity-60">({{ filho.produtos_count ?? 0 }})</span>
                                     </button>
                                 </div>
-                            </template>
+                            </div>
                         </div>
 
                         <div class="separador my-6" />
@@ -195,7 +202,7 @@ watch(
 
                         <button type="submit" class="botao botao-primario">Buscar</button>
                         <button
-                            v-if="filtros.busca || filtros.categoria || filtros.ordenar !== 'recentes'"
+                            v-if="filtros.destaques || filtros.busca || filtros.categoria || filtros.ordenar !== 'recentes'"
                             type="button"
                             class="botao botao-sutil botao-pequeno"
                             @click="limpar"

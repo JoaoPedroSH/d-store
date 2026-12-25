@@ -26,6 +26,7 @@ class PainelController extends Controller
 
         return Inertia::render('Painel/Dashboard', [
             'resumo' => $resumo,
+            'visitas' => $this->indicadores->visitasDaSemana(),
             'vendas_mensais' => $this->indicadores->vendasMensais(),
             'ultimas_vendas' => Venda::query()
                 ->with(['produto:id,nome,sku', 'cliente:id,nome', 'fornecedor:id,nome,nome_fantasia'])

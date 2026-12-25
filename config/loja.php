@@ -13,6 +13,7 @@ return [
         'loja_tiktok' => '',
         'loja_logo' => 'logo.jpg',
         'loja_favicon' => '',
+        'loja_midia_universo' => '',
         'seo_titulo' => 'Demari Store — Moda feminina',
         'seo_descricao' => 'Boutique de roupas fitness, lingerie, moda casual e semijoias.',
         'site_cor_fundo' => '#FAF6EF',

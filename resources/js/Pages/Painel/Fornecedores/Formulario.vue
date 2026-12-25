@@ -49,13 +49,13 @@ function submeter() {
             descricao="Defina os dados da empresa/pessoa, canal de comunicação e percentual de comissão se for consignante."
         >
             <template #acoes>
-                <Link href="/painel/fornecedores" class="botao-secundario text-xs">
+                <Link href="/painel/fornecedores" class="botao botao-contorno">
                     ← Voltar aos parceiros
                 </Link>
             </template>
         </CabecalhoPagina>
 
-        <div class="rounded-3xl border border-borda bg-superficie p-8 shadow-sm max-w-4xl">
+        <div class="cartao painel-bloco max-w-4xl">
             <form class="space-y-6" @submit.prevent="submeter">
                 <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                     <div class="sm:col-span-2">
@@ -66,9 +66,9 @@ function submeter() {
                             required
                             placeholder="Ex: Confecções Luxo LTDA ou Ana Maria Joias"
                             class="campo"
-                            :class="{ 'border-red-500': form.errors.nome }"
+                            :class="{ 'campo-erro': form.errors.nome }"
                         />
-                        <p v-if="form.errors.nome" class="mensagem-erro">{{ form.errors.nome }}</p>
+                        <p v-if="form.errors.nome" class="texto-erro">{{ form.errors.nome }}</p>
                     </div>
 
                     <div>
@@ -111,7 +111,7 @@ function submeter() {
                             placeholder="Ex: 30 (30% para a loja)"
                             class="campo"
                         />
-                        <p class="text-[11px] text-texto-suave mt-1">Preenchido automaticamente ao cadastrar produtos desta consignante.</p>
+                        <p class="text-xs text-texto-suave mt-1">Preenchido automaticamente ao cadastrar produtos desta consignante.</p>
                     </div>
 
                     <div>
@@ -176,13 +176,13 @@ function submeter() {
                     </div>
                 </div>
 
-                <div class="flex items-center justify-end gap-3 pt-4 border-t border-borda/60">
-                    <Link href="/painel/fornecedores" class="botao-secundario">
+                <div class="acoes-formulario">
+                    <Link href="/painel/fornecedores" class="botao botao-contorno">
                         Cancelar
                     </Link>
                     <button
                         type="submit"
-                        class="botao px-6 py-2.5"
+                        class="botao botao-primario"
                         :disabled="form.processing"
                     >
                         <Icone nome="check" :tamanho="16" />

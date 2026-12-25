@@ -77,29 +77,29 @@ function estornar(venda) {
         </div>
 
         <!-- Filtros -->
-        <div class="rounded-3xl border border-borda bg-superficie p-5 shadow-sm">
+        <div class="cartao painel-bloco">
             <form class="flex flex-wrap items-center gap-4" @submit.prevent="aplicarFiltros">
                 <div class="flex-1 min-w-[240px]">
-                    <label class="rotulo text-xs">Pesquisar Consignante</label>
+                    <label class="rotulo">Pesquisar Consignante</label>
                     <input
                         v-model="filtroForm.busca"
                         type="text"
                         placeholder="Nome do parceiro consignante..."
-                        class="campo text-xs py-2"
+                        class="campo"
                     />
                 </div>
 
                 <div class="w-48">
-                    <label class="rotulo text-xs">Status do Repasse</label>
-                    <select v-model="filtroForm.status" class="campo text-xs py-2">
+                    <label class="rotulo">Status do Repasse</label>
+                    <select v-model="filtroForm.status" class="campo">
                         <option value="">Todos</option>
                         <option value="pendente">Apenas Pendentes</option>
                         <option value="pago">Apenas Pagos</option>
                     </select>
                 </div>
 
-                <div class="flex items-center gap-2 pt-5">
-                    <button type="submit" class="botao text-xs py-2 px-4">
+                <div class="flex flex-wrap items-end gap-2">
+                    <button type="submit" class="botao botao-primario">
                         <Icone nome="busca" :tamanho="14" />
                         <span>Filtrar</span>
                     </button>
@@ -108,7 +108,7 @@ function estornar(venda) {
         </div>
 
         <!-- Tabela -->
-        <div class="overflow-hidden rounded-3xl border border-borda bg-superficie shadow-sm">
+        <div class="overflow-hidden cartao">
             <div v-if="repasses.data && repasses.data.length > 0" class="overflow-x-auto">
                 <table class="tabela">
                     <thead>
@@ -167,7 +167,7 @@ function estornar(venda) {
                                 >
                                     {{ r.status_repasse_rotulo }}
                                 </span>
-                                <span v-if="r.repasse_pago_em" class="block text-[10px] text-texto-suave mt-0.5">
+                                <span v-if="r.repasse_pago_em" class="block text-xs text-texto-suave mt-0.5">
                                     em {{ r.repasse_pago_em }}
                                 </span>
                             </td>
@@ -175,7 +175,7 @@ function estornar(venda) {
                                 <button
                                     v-if="r.status_repasse === 'pendente'"
                                     type="button"
-                                    class="botao text-[11px] py-1 px-3"
+                                    class="botao botao-primario botao-pequeno"
                                     @click="pagar(r)"
                                 >
                                     Marcar Pago
@@ -183,7 +183,7 @@ function estornar(venda) {
                                 <button
                                     v-else
                                     type="button"
-                                    class="text-xs text-red-600 hover:underline"
+                                    class="botao botao-perigo botao-pequeno"
                                     @click="estornar(r)"
                                 >
                                     Estornar

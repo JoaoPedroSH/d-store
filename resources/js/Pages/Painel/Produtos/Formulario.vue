@@ -5,6 +5,7 @@ import CabecalhoPagina from '../../../Componentes/CabecalhoPagina.vue';
 import Icone from '../../../Componentes/Icone.vue';
 import PainelLayout from '../../../Layouts/PainelLayout.vue';
 import { moeda } from '../../../utilitarios/formatacao';
+import { provadorAtivo } from '../../../utilitarios/funcionalidades';
 
 defineOptions({ layout: PainelLayout });
 
@@ -34,6 +35,7 @@ const form = useForm({
     tipo_aquisicao: props.produto?.tipo_aquisicao || 'proprio',
     preco_custo: props.produto?.preco_custo ?? 0,
     preco_venda: props.produto?.preco_venda ?? 0,
+    preco_promocional: props.produto?.preco_promocional ?? '',
     percentual_comissao: props.produto?.percentual_comissao ?? null,
     despesas_adicionais: props.produto?.despesas_adicionais ?? 0,
     estoque: props.produto?.estoque ?? 1,
@@ -54,6 +56,8 @@ const form = useForm({
     imagem_capa_id: props.produto?.imagens?.find((img) => img.capa)?.id || null,
     nova_capa: 0,
     imagens: [],
+    recorte_provador: null,
+    remover_recorte: false,
 });
 
 const novasImagensPreview = ref([]);
@@ -73,7 +77,7 @@ watch(
 // Cálculos em tempo real de margem e lucro
 const calculos = computed(() => {
     const custo = Number(form.preco_custo || 0);
-    const venda = Number(form.preco_venda || 0);
+    const venda = Number(form.preco_promocional || form.preco_venda || 0);
     const despesas = Number(form.despesas_adicionais || 0);
     const comissaoPct = Number(form.percentual_comissao || 0);
 
@@ -159,7 +163,7 @@ function submeter() {
             descricao="Preencha os detalhes do produto, fotos, preços, tipo de estoque e variações."
         >
             <template #acoes>
-                <Link href="/painel/produtos" class="botao-secundario text-xs">
+                <Link href="/painel/produtos" class="botao botao-contorno">
                     ← Voltar à listagem
                 </Link>
             </template>
@@ -167,8 +171,8 @@ function submeter() {
 
         <form class="space-y-8" @submit.prevent="submeter">
             <!-- Bloco 1: Informações Gerais -->
-            <div class="rounded-3xl border border-borda bg-superficie p-6 shadow-sm">
-                <h2 class="font-titulos text-xl font-semibold text-texto mb-4 pb-2 border-b border-borda/60">
+            <div class="cartao painel-bloco">
+                <h2 class="titulo-secao titulo-dividido mb-4">
                     Informações Principais
                 </h2>
 
@@ -181,9 +185,9 @@ function submeter() {
                             required
                             placeholder="Ex: Conjunto Fitness Canelado Champagne"
                             class="campo"
-                            :class="{ 'border-red-500': form.errors.nome }"
+                            :class="{ 'campo-erro': form.errors.nome }"
                         />
-                        <p v-if="form.errors.nome" class="mensagem-erro">{{ form.errors.nome }}</p>
+                        <p v-if="form.errors.nome" class="texto-erro">{{ form.errors.nome }}</p>
                     </div>
 
                     <div>
@@ -193,9 +197,9 @@ function submeter() {
                             type="text"
                             placeholder="Ex: DEM-FIT-001"
                             class="campo"
-                            :class="{ 'border-red-500': form.errors.sku }"
+                            :class="{ 'campo-erro': form.errors.sku }"
                         />
-                        <p v-if="form.errors.sku" class="mensagem-erro">{{ form.errors.sku }}</p>
+                        <p v-if="form.errors.sku" class="texto-erro">{{ form.errors.sku }}</p>
                     </div>
 
                     <div>
@@ -204,14 +208,14 @@ function submeter() {
                             v-model="form.categoria_id"
                             required
                             class="campo"
-                            :class="{ 'border-red-500': form.errors.categoria_id }"
+                            :class="{ 'campo-erro': form.errors.categoria_id }"
                         >
                             <option value="">Selecione uma categoria</option>
                             <option v-for="cat in categorias" :key="cat.id" :value="cat.id">
                                 {{ cat.nome }}
                             </option>
                         </select>
-                        <p v-if="form.errors.categoria_id" class="mensagem-erro">{{ form.errors.categoria_id }}</p>
+                        <p v-if="form.errors.categoria_id" class="texto-erro">{{ form.errors.categoria_id }}</p>
                     </div>
 
                     <div>
@@ -220,7 +224,7 @@ function submeter() {
                             v-model="form.tipo_aquisicao"
                             required
                             class="campo"
-                            :class="{ 'border-red-500': form.errors.tipo_aquisicao }"
+                            :class="{ 'campo-erro': form.errors.tipo_aquisicao }"
                         >
                             <option value="proprio">Estoque Próprio</option>
                             <option value="consignado">Consignado</option>
@@ -232,7 +236,7 @@ function submeter() {
                         <select
                             v-model="form.fornecedor_id"
                             class="campo"
-                            :class="{ 'border-red-500': form.errors.fornecedor_id }"
+                            :class="{ 'campo-erro': form.errors.fornecedor_id }"
                         >
                             <option value="">Sem vínculo</option>
                             <option v-for="f in fornecedores" :key="f.id" :value="f.id">
@@ -254,9 +258,9 @@ function submeter() {
             </div>
 
             <!-- Bloco 2: Preços, Custos & Calculadora de Margem -->
-            <div class="rounded-3xl border border-borda bg-superficie p-6 shadow-sm">
+            <div class="cartao painel-bloco">
                 <div class="flex flex-wrap items-center justify-between gap-2 border-b border-borda/60 pb-3 mb-4">
-                    <h2 class="font-titulos text-xl font-semibold text-texto">
+                    <h2 class="titulo-secao">
                         Preços e Rentabilidade
                     </h2>
                     <span class="text-xs font-semibold text-marca-escura bg-marca/10 px-3 py-1 rounded-full">
@@ -264,7 +268,7 @@ function submeter() {
                     </span>
                 </div>
 
-                <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                     <div>
                         <label class="rotulo">Preço de Custo (R$) *</label>
                         <input
@@ -287,6 +291,28 @@ function submeter() {
                             required
                             class="campo"
                         />
+                        <p v-if="form.errors.preco_venda" class="texto-erro">{{ form.errors.preco_venda }}</p>
+                    </div>
+
+                    <div>
+                        <label for="preco-promocional" class="rotulo">Preço promocional (R$)</label>
+                        <input
+                            id="preco-promocional"
+                            v-model.number="form.preco_promocional"
+                            type="number"
+                            step="0.01"
+                            min="0.01"
+                            placeholder="Sem promoção"
+                            class="campo"
+                            :class="{ 'campo-erro': form.errors.preco_promocional }"
+                            aria-describedby="ajuda-promocao"
+                        />
+                        <p id="ajuda-promocao" class="mt-1 text-xs text-texto-suave">
+                            Use um valor menor que o preço de venda. Apague para encerrar a promoção.
+                        </p>
+                        <p v-if="form.errors.preco_promocional" class="texto-erro" role="alert">
+                            {{ form.errors.preco_promocional }}
+                        </p>
                     </div>
 
                     <div v-if="form.tipo_aquisicao === 'consignado'">
@@ -352,17 +378,17 @@ function submeter() {
             </div>
 
             <!-- Bloco 3: Variações (Tamanho / Cor / Estoque) -->
-            <div class="rounded-3xl border border-borda bg-superficie p-6 shadow-sm">
+            <div class="cartao painel-bloco">
                 <div class="flex items-center justify-between border-b border-borda/60 pb-3 mb-4">
                     <div>
-                        <h2 class="font-titulos text-xl font-semibold text-texto">
+                        <h2 class="titulo-secao">
                             Variações de Tamanho e Cor
                         </h2>
                         <p class="text-xs text-texto-suave">
                             Se a peça tiver múltiplos tamanhos ou cores, adicione aqui para controle detalhado.
                         </p>
                     </div>
-                    <button type="button" class="botao-secundario text-xs" @click="adicionarVariacao">
+                    <button type="button" class="botao botao-contorno" @click="adicionarVariacao">
                         <Icone nome="mais" :tamanho="14" />
                         <span>Adicionar Variação</span>
                     </button>
@@ -375,39 +401,39 @@ function submeter() {
                         class="grid gap-3 sm:grid-cols-5 items-center rounded-2xl border border-borda/70 bg-[#faf7f2] p-3"
                     >
                         <div>
-                            <label class="text-[10px] uppercase font-bold text-texto-suave block">Tamanho</label>
+                            <label class="text-xs uppercase font-bold text-texto-suave block">Tamanho</label>
                             <input
                                 v-model="variacao.tamanho"
                                 type="text"
                                 placeholder="P, M, G, 38..."
-                                class="campo text-xs py-1.5"
+                                class="campo"
                             />
                         </div>
                         <div>
-                            <label class="text-[10px] uppercase font-bold text-texto-suave block">Cor</label>
+                            <label class="text-xs uppercase font-bold text-texto-suave block">Cor</label>
                             <input
                                 v-model="variacao.cor"
                                 type="text"
                                 placeholder="Nude, Marrom, Preto..."
-                                class="campo text-xs py-1.5"
+                                class="campo"
                             />
                         </div>
                         <div>
-                            <label class="text-[10px] uppercase font-bold text-texto-suave block">SKU Específico</label>
+                            <label class="text-xs uppercase font-bold text-texto-suave block">SKU Específico</label>
                             <input
                                 v-model="variacao.sku"
                                 type="text"
                                 placeholder="Opcional"
-                                class="campo text-xs py-1.5"
+                                class="campo"
                             />
                         </div>
                         <div>
-                            <label class="text-[10px] uppercase font-bold text-texto-suave block">Estoque</label>
+                            <label class="text-xs uppercase font-bold text-texto-suave block">Estoque</label>
                             <input
                                 v-model.number="variacao.estoque"
                                 type="number"
                                 min="0"
-                                class="campo text-xs py-1.5"
+                                class="campo"
                             />
                         </div>
                         <div class="flex items-center justify-end pt-3 sm:pt-0">
@@ -431,7 +457,7 @@ function submeter() {
                             min="0"
                             class="campo"
                         />
-                        <p class="text-[11px] text-texto-suave mt-1">
+                        <p class="text-xs text-texto-suave mt-1">
                             Usado apenas quando a peça não tem variações cadastradas.
                         </p>
                     </div>
@@ -439,8 +465,8 @@ function submeter() {
             </div>
 
             <!-- Bloco 4: Fotos da Peça -->
-            <div class="rounded-3xl border border-borda bg-superficie p-6 shadow-sm">
-                <h2 class="font-titulos text-xl font-semibold text-texto mb-4 pb-2 border-b border-borda/60">
+            <div class="cartao painel-bloco">
+                <h2 class="titulo-secao titulo-dividido mb-4">
                     Fotos do Produto
                 </h2>
 
@@ -451,10 +477,31 @@ function submeter() {
                             type="file"
                             multiple
                             accept="image/png,image/jpeg,image/webp"
-                            class="block w-full text-xs text-texto-suave file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-marca file:text-white hover:file:bg-marca-escura cursor-pointer"
+                            class="campo-arquivo"
                             @change="selecionarArquivos"
                         />
-                        <p class="text-[11px] text-texto-suave mt-1">Formatos aceitos: JPG, PNG, WEBP até 5MB.</p>
+                        <p class="text-xs text-texto-suave mt-1">Formatos aceitos: JPG, PNG, WEBP até 5MB.</p>
+                    </div>
+
+                    <div v-if="provadorAtivo" class="border-t border-borda pt-4">
+                        <label for="recorte-provador" class="rotulo">Imagem do provador virtual</label>
+                        <p class="mb-3 text-xs text-texto-suave">
+                            Use apenas a peça de frente, sem modelo, com fundo transparente e sem margens.
+                            PNG ou WebP até 5 MB e 4096 pixels por lado. Sem recorte, o provador usa a foto selecionada da galeria.
+                        </p>
+                        <input
+                            id="recorte-provador"
+                            type="file"
+                            accept="image/png,image/webp"
+                            class="campo-arquivo"
+                            @change="form.recorte_provador = $event.target.files[0] ?? null"
+                        />
+                        <p v-if="form.errors.recorte_provador" class="texto-erro">{{ form.errors.recorte_provador }}</p>
+                        <label v-if="produto?.provador_url && !form.recorte_provador" class="mt-3 flex items-center gap-3 text-sm">
+                            <img :src="produto.provador_url" alt="Recorte atual" class="size-16 rounded-lg bg-fundo object-contain" />
+                            <input v-model="form.remover_recorte" type="checkbox" />
+                            Remover recorte
+                        </label>
                     </div>
 
                     <!-- Pré-visualização de novas imagens -->
@@ -465,7 +512,7 @@ function submeter() {
                             class="relative h-24 w-24 overflow-hidden rounded-xl border border-borda bg-white shadow-sm"
                         >
                             <img :src="preview" class="h-full w-full object-cover" />
-                            <label class="absolute bottom-1 left-1 right-1 bg-black/60 text-[9px] text-white text-center py-0.5 rounded cursor-pointer">
+                            <label class="absolute bottom-1 left-1 right-1 bg-black/60 text-xs text-white text-center py-0.5 rounded cursor-pointer">
                                 <input
                                     v-model="form.nova_capa"
                                     type="radio"
@@ -488,7 +535,7 @@ function submeter() {
                                 :class="form.remover_imagens.includes(img.id) ? 'opacity-40 border-red-500' : 'border-borda'"
                             >
                                 <img :src="img.url" class="h-full w-full object-cover" />
-                                <div class="absolute inset-x-0 bottom-0 bg-black/70 p-1 flex items-center justify-between text-white text-[10px]">
+                                <div class="absolute inset-x-0 bottom-0 bg-black/70 p-1 flex items-center justify-between text-white text-xs">
                                     <label class="flex items-center gap-1 cursor-pointer">
                                         <input
                                             v-model="form.imagem_capa_id"
@@ -513,8 +560,8 @@ function submeter() {
             </div>
 
             <!-- Bloco 5: Status e Publicação -->
-            <div class="rounded-3xl border border-borda bg-superficie p-6 shadow-sm">
-                <h2 class="font-titulos text-xl font-semibold text-texto mb-4 pb-2 border-b border-borda/60">
+            <div class="cartao painel-bloco">
+                <h2 class="titulo-secao titulo-dividido mb-4">
                     Status Comercial & Exibição
                 </h2>
 
@@ -563,12 +610,12 @@ function submeter() {
 
             <!-- Ações -->
             <div class="flex items-center justify-end gap-3 pt-4">
-                <Link href="/painel/produtos" class="botao-secundario">
+                <Link href="/painel/produtos" class="botao botao-contorno">
                     Cancelar
                 </Link>
                 <button
                     type="submit"
-                    class="botao px-8 py-3 tracking-[0.16em]"
+                    class="botao botao-primario"
                     :disabled="form.processing"
                 >
                     <Icone nome="check" :tamanho="16" />

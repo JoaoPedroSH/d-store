@@ -42,7 +42,7 @@ class HandleInertiaRequests extends Middleware
             'loja' => fn (): array => $this->loja(),
             'tema_site' => fn (): array => $this->configuracoes->temaSite(),
             'tema_painel' => fn (): array => $this->configuracoes->temaPainel(),
-            'categorias_loja' => fn (): array => $this->categoriasDaLoja($request),
+            'categorias_loja' => fn (): array => $request->routeIs('loja.*') ? Categoria::arvoreLoja()->toArray() : [],
             'flash' => [
                 'sucesso' => fn (): ?string => $request->session()->get('sucesso'),
                 'erro' => fn (): ?string => $request->session()->get('erro'),
@@ -62,24 +62,5 @@ class HandleInertiaRequests extends Middleware
             'logo_url' => $this->imagens->url($loja['logo']),
             'favicon_url' => $this->imagens->url($loja['favicon']),
         ];
-    }
-
-    /**
-     * @return array<int, array<string, mixed>>
-     */
-    private function categoriasDaLoja(Request $request): array
-    {
-        if ($request->is('painel', 'painel/*')) {
-            return [];
-        }
-
-        return Categoria::query()
-            ->ativas()
-            ->raizes()
-            ->with(['filhos' => fn ($query) => $query->ativas()])
-            ->orderBy('ordem')
-            ->orderBy('nome')
-            ->get(['id', 'nome', 'slug', 'imagem'])
-            ->toArray();
     }
 }

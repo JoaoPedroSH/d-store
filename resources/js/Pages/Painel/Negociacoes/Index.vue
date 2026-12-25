@@ -82,7 +82,7 @@ function salvarStatus() {
             descricao="Controle clientes interessados, peças reservadas e transforme conversas do WhatsApp em vendas."
         >
             <template #acoes>
-                <Link href="/painel/negociacoes/criar" class="botao">
+                <Link href="/painel/negociacoes/criar" class="botao botao-primario">
                     <Icone nome="mais" :tamanho="16" />
                     <span>Nova Negociação</span>
                 </Link>
@@ -115,21 +115,21 @@ function salvarStatus() {
         </div>
 
         <!-- Filtros -->
-        <div class="rounded-3xl border border-borda bg-superficie p-5 shadow-sm">
+        <div class="cartao painel-bloco">
             <form class="flex flex-wrap items-center gap-4" @submit.prevent="aplicarFiltros">
                 <div class="flex-1 min-w-[240px]">
-                    <label class="rotulo text-xs">Pesquisar</label>
+                    <label class="rotulo">Pesquisar</label>
                     <input
                         v-model="filtroForm.busca"
                         type="text"
                         placeholder="Nome do cliente ou produto..."
-                        class="campo text-xs py-2"
+                        class="campo"
                     />
                 </div>
 
                 <div class="w-48">
-                    <label class="rotulo text-xs">Status</label>
-                    <select v-model="filtroForm.status" class="campo text-xs py-2">
+                    <label class="rotulo">Status</label>
+                    <select v-model="filtroForm.status" class="campo">
                         <option value="">Todos os status</option>
                         <option v-for="op in status_opcoes" :key="op.valor" :value="op.valor">
                             {{ op.rotulo }}
@@ -137,8 +137,8 @@ function salvarStatus() {
                     </select>
                 </div>
 
-                <div class="flex items-center gap-2 pt-5">
-                    <button type="submit" class="botao text-xs py-2 px-4">
+                <div class="flex flex-wrap items-end gap-2">
+                    <button type="submit" class="botao botao-primario">
                         <Icone nome="busca" :tamanho="14" />
                         <span>Filtrar</span>
                     </button>
@@ -147,7 +147,7 @@ function salvarStatus() {
         </div>
 
         <!-- Tabela -->
-        <div class="overflow-hidden rounded-3xl border border-borda bg-superficie shadow-sm">
+        <div class="overflow-hidden cartao">
             <div v-if="negociacoes.data && negociacoes.data.length > 0" class="overflow-x-auto">
                 <table class="tabela">
                     <thead>
@@ -193,7 +193,7 @@ function salvarStatus() {
                             </td>
                             <td>
                                 <span class="text-xs font-bold text-texto">
-                                    {{ moeda(n.produto?.preco_venda) }}
+                                    {{ moeda(n.preco_venda ?? n.produto?.preco_venda) }}
                                 </span>
                             </td>
                             <td>
@@ -211,7 +211,7 @@ function salvarStatus() {
                                     <Link
                                         v-if="n.status !== 'vendido'"
                                         :href="`/painel/vendas/criar?negociacao_id=${n.id}`"
-                                        class="botao text-[11px] py-1 px-2.5"
+                                        class="botao botao-primario botao-pequeno"
                                         title="Concluir venda desta negociação"
                                     >
                                         Concluir Venda
@@ -219,7 +219,7 @@ function salvarStatus() {
                                     <Link
                                         :href="`/painel/negociacoes/${n.id}/editar`"
                                         title="Editar negociação e ver histórico"
-                                        class="rounded-lg p-1.5 text-texto-suave hover:bg-[#f3ede3] hover:text-marca-escura"
+                                        class="botao-icone"
                                     >
                                         <Icone nome="editar" :tamanho="16" />
                                     </Link>
@@ -246,14 +246,14 @@ function salvarStatus() {
             class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
         >
             <div class="w-full max-w-md rounded-3xl border border-borda bg-white p-6 shadow-2xl">
-                <h3 class="font-titulos text-xl font-semibold text-texto">Alterar Status da Negociação</h3>
+                <h3 class="titulo-secao">Alterar Status da Negociação</h3>
                 <p class="text-xs text-texto-suave mt-1">
                     {{ negociacaoSelecionada?.produto?.nome }} • {{ negociacaoSelecionada?.cliente?.nome }}
                 </p>
 
                 <div class="mt-4 space-y-4">
                     <div>
-                        <label class="rotulo text-xs">Novo Status *</label>
+                        <label class="rotulo">Novo Status *</label>
                         <select v-model="novoStatus" class="campo">
                             <option v-for="op in status_opcoes" :key="op.valor" :value="op.valor">
                                 {{ op.rotulo }}
@@ -262,7 +262,7 @@ function salvarStatus() {
                     </div>
 
                     <div>
-                        <label class="rotulo text-xs">Observação sobre a mudança</label>
+                        <label class="rotulo">Observação sobre a mudança</label>
                         <textarea
                             v-model="observacaoStatus"
                             rows="2"
@@ -272,17 +272,17 @@ function salvarStatus() {
                     </div>
                 </div>
 
-                <div class="mt-6 flex items-center justify-end gap-3 pt-3 border-t border-borda/60">
+                <div class="acoes-formulario mt-6">
                     <button
                         type="button"
-                        class="botao-secundario text-xs"
+                        class="botao botao-contorno"
                         @click="modalAberto = false"
                     >
                         Cancelar
                     </button>
                     <button
                         type="button"
-                        class="botao text-xs"
+                        class="botao botao-primario"
                         @click="salvarStatus"
                     >
                         Confirmar Alteração

@@ -74,7 +74,7 @@ class VendaController extends Controller
 
         if ($negociacaoId) {
             $negociacao = Negociacao::query()
-                ->with(['produto:id,nome,sku,preco_venda', 'produto.imagens', 'variacao', 'cliente:id,nome,telefone'])
+                ->with(['produto:id,nome,sku,preco_venda,preco_promocional', 'produto.imagens', 'variacao', 'cliente:id,nome,telefone'])
                 ->find((int) $negociacaoId);
         }
 
@@ -87,7 +87,7 @@ class VendaController extends Controller
                     'id' => $produto->getKey(),
                     'nome' => $produto->nome,
                     'sku' => $produto->sku,
-                    'preco_venda' => (float) $produto->preco_venda,
+                    'preco_venda' => $produto->precoAtual(),
                     'preco_custo' => (float) $produto->preco_custo,
                     'percentual_comissao' => $produto->percentualComissaoEfetivo(),
                     'tipo_aquisicao' => $produto->tipo_aquisicao->value,
@@ -119,7 +119,7 @@ class VendaController extends Controller
                 'produto_id' => $negociacao->produto_id,
                 'variacao_id' => $negociacao->variacao_id,
                 'cliente_id' => $negociacao->cliente_id,
-                'preco_venda' => $negociacao->preco_venda !== null ? (float) $negociacao->preco_venda : null,
+                'preco_venda' => $negociacao->preco_venda !== null ? (float) $negociacao->preco_venda : $negociacao->produto?->precoAtual(),
                 'desconto' => (float) $negociacao->desconto,
                 'produto_nome' => $negociacao->produto?->nome,
                 'cliente_nome' => $negociacao->cliente?->nome,

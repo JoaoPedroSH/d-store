@@ -15,7 +15,7 @@ class ConfiguracaoService
      */
     public function todas(): array
     {
-        return Cache::rememberForever(self::CHAVE_CACHE, function (): array {
+        return Cache::memo()->rememberForever(self::CHAVE_CACHE, function (): array {
             $padroes = config('loja.padroes', []);
             $salvas = Configuracao::query()->pluck('valor', 'chave')->all();
 
@@ -65,7 +65,7 @@ class ConfiguracaoService
 
     public function limparCache(): void
     {
-        Cache::forget(self::CHAVE_CACHE);
+        Cache::memo()->forget(self::CHAVE_CACHE);
     }
 
     public function semearPadroes(): void

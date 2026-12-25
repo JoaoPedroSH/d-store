@@ -25,6 +25,7 @@ const form = useForm({
     slug: props.categoria?.slug || '',
     descricao: props.categoria?.descricao || '',
     categoria_pai_id: props.categoria?.categoria_pai_id || '',
+    ativo: props.categoria?.ativo ?? true,
     ordem: props.categoria?.ordem ?? 0,
     imagem: null,
 });
@@ -59,13 +60,13 @@ function submeter() {
             descricao="Defina o nome, descrição, categoria pai (se for subcategoria) e foto de capa."
         >
             <template #acoes>
-                <Link href="/painel/categorias" class="botao-secundario text-xs">
+                <Link href="/painel/categorias" class="botao botao-contorno">
                     ← Voltar às categorias
                 </Link>
             </template>
         </CabecalhoPagina>
 
-        <div class="max-w-2xl rounded-3xl border border-borda bg-superficie p-8 shadow-sm">
+        <div class="max-w-2xl cartao painel-bloco">
             <form class="space-y-6" @submit.prevent="submeter">
                 <div>
                     <label class="rotulo">Nome da Categoria *</label>
@@ -75,9 +76,9 @@ function submeter() {
                         required
                         placeholder="Ex: Fitness, Lingerie, Tops..."
                         class="campo"
-                        :class="{ 'border-red-500': form.errors.nome }"
+                        :class="{ 'campo-erro': form.errors.nome }"
                     />
-                    <p v-if="form.errors.nome" class="mensagem-erro">{{ form.errors.nome }}</p>
+                    <p v-if="form.errors.nome" class="texto-erro">{{ form.errors.nome }}</p>
                 </div>
 
                 <div>
@@ -115,7 +116,7 @@ function submeter() {
                         <input
                             type="file"
                             accept="image/*"
-                            class="block w-full text-xs text-texto-suave file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-marca file:text-white hover:file:bg-marca-escura cursor-pointer"
+                            class="campo-arquivo"
                             @change="selecionarImagem"
                         />
                     </div>
@@ -126,13 +127,18 @@ function submeter() {
                     <img :src="categoria.imagem_url" class="h-24 w-24 object-cover rounded-xl border border-borda" />
                 </div>
 
-                <div class="flex items-center justify-end gap-3 pt-4 border-t border-borda/60">
-                    <Link href="/painel/categorias" class="botao-secundario">
+                <label class="flex items-center gap-2 text-sm">
+                    <input v-model="form.ativo" type="checkbox" class="size-4 accent-marca-escura" />
+                    Categoria ativa
+                </label>
+
+                <div class="acoes-formulario">
+                    <Link href="/painel/categorias" class="botao botao-contorno">
                         Cancelar
                     </Link>
                     <button
                         type="submit"
-                        class="botao px-6 py-2.5"
+                        class="botao botao-primario"
                         :disabled="form.processing"
                     >
                         <Icone nome="check" :tamanho="16" />

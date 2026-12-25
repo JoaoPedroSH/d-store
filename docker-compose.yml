@@ -1,0 +1,59 @@
+services:
+  web:
+    build: .
+    tty: true
+    restart: unless-stopped
+    expose:
+      - "80"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      APP_NAME: Demari Store
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_LOCALE: pt_BR
+      APP_URL: ${APP_URL:?Defina a URL publica HTTPS}
+      APP_KEY: ${APP_KEY:?Defina uma chave Laravel permanente}
+      LOG_CHANNEL: stderr
+      LOG_LEVEL: warning
+      DB_CONNECTION: pgsql
+      DB_HOST: db
+      DB_DATABASE: demari
+      DB_USERNAME: demari
+      DB_PASSWORD: ${DB_PASSWORD:?Defina uma senha para o PostgreSQL}
+      SESSION_DRIVER: database
+      SESSION_SECURE_COOKIE: "true"
+      CACHE_STORE: database
+      QUEUE_CONNECTION: sync
+      INERTIA_SSR_ENABLED: "false"
+      INICIALIZAR_LOJA: ${INICIALIZAR_LOJA:-false}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_SENHA: ${ADMIN_SENHA:-}
+    volumes:
+      - uploads:/var/www/html/storage/app/public
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1/up"]
+      interval: 30s
+      timeout: 5s
+      start_period: 60s
+      retries: 3
+
+  db:
+    image: docker.io/library/postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: demari
+      POSTGRES_USER: demari
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Defina uma senha para o PostgreSQL}
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U demari -d demari"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+volumes:
+  postgres:
+  uploads:

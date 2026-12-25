@@ -2,7 +2,7 @@
 import { Link } from '@inertiajs/vue3';
 import { computed } from 'vue';
 import EtiquetaStatus from './EtiquetaStatus.vue';
-import { moeda } from '../utilitarios/formatacao';
+import PrecoProduto from './PrecoProduto.vue';
 
 const props = defineProps({
     produto: {
@@ -60,8 +60,8 @@ const inicial = computed(() => {
             <h3 class="mt-1 line-clamp-2 font-titulos text-xl leading-snug font-semibold text-texto transition group-hover:text-marca-escura">
                 {{ produto.nome }}
             </h3>
-            <div class="mt-2 flex items-center justify-between gap-3">
-                <p class="text-sm font-semibold text-texto">{{ moeda(produto.preco_venda) }}</p>
+            <div class="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+                <PrecoProduto :produto="produto" class="text-sm font-semibold text-texto" />
                 <span v-if="produto.tem_variacoes" class="text-[10px] font-semibold tracking-wide text-texto-suave">
                     Variações
                 </span>

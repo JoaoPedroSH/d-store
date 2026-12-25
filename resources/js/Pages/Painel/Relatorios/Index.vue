@@ -59,7 +59,7 @@ function filtrar() {
             <template #acoes>
                 <a
                     :href="`/painel/relatorios/exportar?inicio=${filtroForm.inicio}&fim=${filtroForm.fim}`"
-                    class="botao-secundario text-xs"
+                    class="botao botao-contorno"
                     target="_blank"
                 >
                     <Icone nome="financeiro" :tamanho="16" />
@@ -69,28 +69,28 @@ function filtrar() {
         </CabecalhoPagina>
 
         <!-- Filtro por Período -->
-        <div class="rounded-3xl border border-borda bg-superficie p-5 shadow-sm">
+        <div class="cartao painel-bloco">
             <form class="flex flex-wrap items-center gap-4" @submit.prevent="filtrar">
                 <div>
-                    <label class="rotulo text-xs">Data Inicial</label>
+                    <label class="rotulo">Data Inicial</label>
                     <input
                         v-model="filtroForm.inicio"
                         type="date"
-                        class="campo text-xs py-2"
+                        class="campo"
                     />
                 </div>
 
                 <div>
-                    <label class="rotulo text-xs">Data Final</label>
+                    <label class="rotulo">Data Final</label>
                     <input
                         v-model="filtroForm.fim"
                         type="date"
-                        class="campo text-xs py-2"
+                        class="campo"
                     />
                 </div>
 
-                <div class="flex items-center gap-2 pt-5">
-                    <button type="submit" class="botao text-xs py-2 px-4">
+                <div class="flex flex-wrap items-end gap-2">
+                    <button type="submit" class="botao botao-primario">
                         <Icone nome="busca" :tamanho="14" />
                         <span>Filtrar Período</span>
                     </button>
@@ -133,8 +133,8 @@ function filtrar() {
         <!-- Tabelas de Desempenho Segmentado -->
         <div class="grid gap-8 lg:grid-cols-3">
             <!-- Top Peças / Produtos -->
-            <div class="rounded-3xl border border-borda bg-superficie p-6 shadow-sm">
-                <h3 class="font-titulos text-lg font-semibold text-texto pb-3 mb-4 border-b border-borda/60">
+            <div class="cartao painel-bloco">
+                <h3 class="titulo-secao titulo-dividido mb-4">
                     Peças Mais Vendidas
                 </h3>
 
@@ -146,11 +146,11 @@ function filtrar() {
                     >
                         <div class="min-w-0 pr-2">
                             <p class="font-semibold text-texto truncate">{{ p.nome }}</p>
-                            <p class="text-[11px] text-texto-suave">{{ numero(p.quantidade) }} unidade(s)</p>
+                            <p class="text-xs text-texto-suave">{{ numero(p.quantidade) }} unidade(s)</p>
                         </div>
                         <div class="text-right shrink-0">
                             <span class="font-bold text-texto block">{{ moeda(p.total) }}</span>
-                            <span class="text-[10px] text-emerald-700">Lucro: {{ moeda(p.lucro) }}</span>
+                            <span class="text-xs text-emerald-700">Lucro: {{ moeda(p.lucro) }}</span>
                         </div>
                     </div>
                 </div>
@@ -164,8 +164,8 @@ function filtrar() {
             </div>
 
             <!-- Melhores Clientes -->
-            <div class="rounded-3xl border border-borda bg-superficie p-6 shadow-sm">
-                <h3 class="font-titulos text-lg font-semibold text-texto pb-3 mb-4 border-b border-borda/60">
+            <div class="cartao painel-bloco">
+                <h3 class="titulo-secao titulo-dividido mb-4">
                     Clientes com Maior Volume
                 </h3>
 
@@ -177,11 +177,11 @@ function filtrar() {
                     >
                         <div class="min-w-0 pr-2">
                             <p class="font-semibold text-texto truncate">{{ c.nome }}</p>
-                            <p class="text-[11px] text-texto-suave">{{ numero(c.quantidade) }} pedido(s)</p>
+                            <p class="text-xs text-texto-suave">{{ numero(c.quantidade) }} pedido(s)</p>
                         </div>
                         <div class="text-right shrink-0">
                             <span class="font-bold text-texto block">{{ moeda(c.total) }}</span>
-                            <span class="text-[10px] text-emerald-700">Lucro: {{ moeda(c.lucro) }}</span>
+                            <span class="text-xs text-emerald-700">Lucro: {{ moeda(c.lucro) }}</span>
                         </div>
                     </div>
                 </div>
@@ -195,8 +195,8 @@ function filtrar() {
             </div>
 
             <!-- Desempenho por Fornecedor / Consignante -->
-            <div class="rounded-3xl border border-borda bg-superficie p-6 shadow-sm">
-                <h3 class="font-titulos text-lg font-semibold text-texto pb-3 mb-4 border-b border-borda/60">
+            <div class="cartao painel-bloco">
+                <h3 class="titulo-secao titulo-dividido mb-4">
                     Por Fornecedor / Consignante
                 </h3>
 
@@ -208,11 +208,11 @@ function filtrar() {
                     >
                         <div class="min-w-0 pr-2">
                             <p class="font-semibold text-texto truncate">{{ f.nome }}</p>
-                            <p class="text-[11px] text-texto-suave">{{ numero(f.quantidade) }} peça(s)</p>
+                            <p class="text-xs text-texto-suave">{{ numero(f.quantidade) }} peça(s)</p>
                         </div>
                         <div class="text-right shrink-0">
                             <span class="font-bold text-texto block">{{ moeda(f.total) }}</span>
-                            <span class="text-[10px] text-emerald-700">Lucro: {{ moeda(f.lucro) }}</span>
+                            <span class="text-xs text-emerald-700">Lucro: {{ moeda(f.lucro) }}</span>
                         </div>
                     </div>
                 </div>

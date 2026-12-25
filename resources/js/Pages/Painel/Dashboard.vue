@@ -1,5 +1,6 @@
 <script setup>
 import { Head, Link } from '@inertiajs/vue3';
+import { computed } from 'vue';
 import CabecalhoPagina from '../../Componentes/CabecalhoPagina.vue';
 import CartaoIndicador from '../../Componentes/CartaoIndicador.vue';
 import EstadoVazio from '../../Componentes/EstadoVazio.vue';
@@ -10,6 +11,10 @@ import { moeda, numero } from '../../utilitarios/formatacao';
 defineOptions({ layout: PainelLayout });
 
 const props = defineProps({
+    visitas: {
+        type: Object,
+        required: true,
+    },
     resumo: {
         type: Object,
         required: true,
@@ -35,6 +40,8 @@ const props = defineProps({
         default: () => ({}),
     },
 });
+const totalVisitas = computed(() => props.visitas.dias.reduce((soma, dia) => soma + dia.total, 0));
+const pico = computed(() => Math.max(1, ...props.visitas.dias.map((dia) => dia.total)));
 </script>
 
 <template>
@@ -47,11 +54,11 @@ const props = defineProps({
             descricao="Acompanhe o desempenho comercial, estoque e saúde financeira da boutique em tempo real."
         >
             <template #acoes>
-                <Link href="/painel/vendas/criar" class="botao">
+                <Link href="/painel/vendas/criar" class="botao botao-primario">
                     <Icone nome="mais" :tamanho="16" />
                     <span>Registrar Venda</span>
                 </Link>
-                <Link href="/painel/produtos/criar" class="botao-secundario">
+                <Link href="/painel/produtos/criar" class="botao botao-contorno">
                     <Icone nome="mais" :tamanho="16" />
                     <span>Novo Produto</span>
                 </Link>
@@ -122,11 +129,49 @@ const props = defineProps({
             />
         </section>
 
+        <section class="cartao painel-bloco space-y-5" aria-labelledby="visitas">
+            <div class="titulo-dividido">
+                <h2 id="visitas" class="titulo-secao">Visitas à loja · últimos 7 dias</h2>
+                <p class="texto-ajuda">Cada página aberta conta uma visualização, inclusive recargas. Acessos de administradores conectados ficam de fora.</p>
+            </div>
+            <div class="grid gap-6 xl:grid-cols-3">
+                <div>
+                    <p class="rotulo">Visualizações</p>
+                    <p class="font-titulos text-4xl font-semibold">{{ numero(totalVisitas) }}</p>
+                    <dl class="mt-3 space-y-2 text-sm">
+                        <div class="flex justify-between"><dt>Início</dt><dd>{{ numero(visitas.paginas.inicio) }}</dd></div>
+                        <div class="flex justify-between"><dt>Catálogo</dt><dd>{{ numero(visitas.paginas.catalogo) }}</dd></div>
+                        <div class="flex justify-between"><dt>Produtos</dt><dd>{{ numero(visitas.paginas.produto) }}</dd></div>
+                    </dl>
+                </div>
+                <div>
+                    <h3 class="rotulo">Por dia</h3>
+                    <div v-for="dia in visitas.dias" :key="dia.dia" class="flex items-center gap-3 text-xs leading-6 tabular-nums">
+                        <span>{{ dia.dia }}</span>
+                        <div class="flex-1 rounded-full bg-borda/50">
+                            <div class="h-2 rounded-full bg-marca" :style="{ width: (dia.total / pico) * 100 + '%' }" />
+                        </div>
+                        <strong>{{ numero(dia.total) }}</strong>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="rotulo">Produtos mais vistos</h3>
+                    <ol v-if="visitas.produtos.length" class="space-y-2 text-sm">
+                        <li v-for="item in visitas.produtos" :key="item.slug" class="flex justify-between gap-3">
+                            <span class="wrap-anywhere capitalize">{{ item.slug.replaceAll('-', ' ') }}</span>
+                            <strong>{{ numero(item.total) }}</strong>
+                        </li>
+                    </ol>
+                    <p v-else class="texto-ajuda">Nenhum produto visualizado neste período.</p>
+                </div>
+            </div>
+        </section>
+
         <!-- Gráfico de Vendas Mensais (Mini gráfico de barras em CSS) -->
-        <section class="rounded-3xl border border-borda bg-superficie p-6 shadow-sm">
+        <section class="cartao painel-bloco">
             <div class="flex items-center justify-between border-b border-borda/60 pb-4">
                 <div>
-                    <h2 class="font-titulos text-xl font-semibold text-texto">Faturamento dos Últimos Meses</h2>
+                    <h2 class="titulo-secao">Faturamento dos Últimos Meses</h2>
                     <p class="text-xs text-texto-suave">Histórico recente de vendas concluídas</p>
                 </div>
             </div>
@@ -137,7 +182,7 @@ const props = defineProps({
                     :key="mes.rotulo"
                     class="flex flex-1 flex-col items-center gap-2 h-full justify-end"
                 >
-                    <span class="text-[11px] font-semibold text-texto-suave truncate">
+                    <span class="text-xs font-semibold text-texto-suave truncate">
                         {{ moeda(mes.total) }}
                     </span>
                     <div
@@ -154,12 +199,12 @@ const props = defineProps({
         <!-- Tabelas de Acompanhamento Rápido: Últimas Vendas & Negociações -->
         <div class="grid gap-8 lg:grid-cols-2">
             <!-- Últimas Vendas -->
-            <section class="rounded-3xl border border-borda bg-superficie p-6 shadow-sm flex flex-col justify-between">
+            <section class="cartao painel-bloco flex flex-col justify-between">
                 <div>
                     <div class="flex items-center justify-between border-b border-borda/60 pb-4">
                         <div class="flex items-center gap-2">
                             <Icone nome="vendas" :tamanho="18" class="text-marca-escura" />
-                            <h2 class="font-titulos text-lg font-semibold text-texto">Últimas Vendas</h2>
+                            <h2 class="titulo-secao">Últimas Vendas</h2>
                         </div>
                         <Link href="/painel/vendas" class="text-xs font-semibold text-marca-escura hover:underline">
                             Ver todas →
@@ -180,7 +225,7 @@ const props = defineProps({
                             </div>
                             <div class="text-right shrink-0">
                                 <p class="font-semibold text-texto">{{ moeda(venda.valor_venda) }}</p>
-                                <p class="text-[11px] text-emerald-700">Lucro: {{ moeda(venda.lucro) }}</p>
+                                <p class="text-xs text-emerald-700">Lucro: {{ moeda(venda.lucro) }}</p>
                             </div>
                         </div>
                     </div>
@@ -195,12 +240,12 @@ const props = defineProps({
             </section>
 
             <!-- Negociações em Andamento -->
-            <section class="rounded-3xl border border-borda bg-superficie p-6 shadow-sm flex flex-col justify-between">
+            <section class="cartao painel-bloco flex flex-col justify-between">
                 <div>
                     <div class="flex items-center justify-between border-b border-borda/60 pb-4">
                         <div class="flex items-center gap-2">
                             <Icone nome="negociacoes" :tamanho="18" class="text-marca-escura" />
-                            <h2 class="font-titulos text-lg font-semibold text-texto">Negociações em Aberto</h2>
+                            <h2 class="titulo-secao">Negociações em Aberto</h2>
                         </div>
                         <Link href="/painel/negociacoes" class="text-xs font-semibold text-marca-escura hover:underline">
                             Ver todas →

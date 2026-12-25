@@ -4,11 +4,10 @@
 @source '../../storage/framework/views/*.php';
 @source '../js/**/*.vue';
 
-@theme {
+@theme inline {
     --font-titulos: var(--fonte-titulos-escolhida, var(--font-cormorant-garamond)), 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
     --font-texto: var(--fonte-texto-escolhida, var(--font-manrope)), 'Manrope', 'Inter', ui-sans-serif, system-ui, sans-serif;
     --font-display: var(--font-playfair-display), 'Playfair Display', Georgia, serif;
-    --font-inter: var(--font-inter), 'Inter', ui-sans-serif, system-ui, sans-serif;
 
     --color-fundo: var(--cor-fundo);
     --color-superficie: var(--cor-superficie);
@@ -45,7 +44,7 @@ html {
 body {
     background-color: var(--cor-fundo);
     color: var(--cor-texto);
-    font-family: var(--font-texto);
+    font-family: var(--fonte-texto-escolhida, system-ui), sans-serif;
     -webkit-font-smoothing: antialiased;
 }
 
@@ -54,9 +53,23 @@ body {
     color: var(--cor-texto);
 }
 
+@layer base {
+    :where(button, a, input, select, textarea):focus-visible {
+        @apply outline-2 outline-offset-2 outline-marca-escura;
+    }
+
+    button:enabled {
+        @apply cursor-pointer;
+    }
+}
+
 @layer components {
     .campo {
-        @apply w-full rounded-xl border border-borda bg-white px-4 py-2.5 text-sm text-texto shadow-[0_1px_2px_rgba(74,55,40,0.04)] transition outline-none placeholder:text-texto-suave/50 focus:border-marca focus:ring-2 focus:ring-destaque/60 disabled:cursor-not-allowed disabled:bg-stone-100;
+        @apply min-h-11 w-full rounded-xl border border-borda bg-white px-4 py-2.5 text-sm text-texto shadow-[0_1px_2px_rgba(74,55,40,0.04)] transition outline-none placeholder:text-texto-suave/50 focus:border-marca focus:ring-2 focus:ring-destaque/60 disabled:cursor-not-allowed disabled:bg-stone-100;
+    }
+
+    .campo-arquivo {
+        @apply block w-full cursor-pointer text-sm text-texto-suave file:mr-3 file:cursor-pointer file:rounded-full file:border-0 file:bg-marca-escura file:px-4 file:py-2.5 file:text-sm file:font-semibold file:text-white hover:file:bg-menu;
     }
 
     .campo-erro {
@@ -64,7 +77,7 @@ body {
     }
 
     .rotulo {
-        @apply mb-1.5 block text-[11px] font-bold tracking-[0.16em] text-texto-suave uppercase;
+        @apply mb-1.5 block text-xs font-bold tracking-[0.16em] text-texto-suave uppercase;
     }
 
     .texto-ajuda {
@@ -76,11 +89,11 @@ body {
     }
 
     .botao {
-        @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold tracking-wide transition duration-200 disabled:cursor-not-allowed disabled:opacity-50;
+        @apply inline-flex min-h-11 cursor-pointer border border-transparent text-center items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold tracking-wide transition duration-200 disabled:cursor-not-allowed disabled:opacity-50;
     }
 
     .botao-primario {
-        @apply border border-transparent bg-marca text-white shadow-[0_10px_24px_-16px_var(--cor-primaria-escura)] hover:bg-marca-escura;
+        @apply border border-transparent bg-marca-escura text-white shadow-[0_10px_24px_-16px_var(--cor-primaria-escura)] hover:bg-menu;
     }
 
     .botao-contorno {
@@ -100,7 +113,39 @@ body {
     }
 
     .botao-pequeno {
-        @apply px-3.5 py-1.5 text-xs;
+        @apply min-h-9 px-3.5 py-1.5 text-xs;
+    }
+
+    .botao-sucesso {
+        @apply bg-emerald-700 text-white hover:bg-emerald-800;
+    }
+
+    .botao-icone {
+        @apply inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-texto-suave transition hover:bg-fundo hover:text-marca-escura;
+    }
+
+    .botao-icone-perigo {
+        @apply hover:bg-red-50 hover:text-perigo;
+    }
+
+    .painel-bloco {
+        @apply p-4 sm:p-6;
+    }
+
+    .titulo-secao {
+        @apply font-titulos text-xl leading-tight font-semibold text-texto;
+    }
+
+    .titulo-dividido {
+        @apply border-b border-borda/60 pb-3;
+    }
+
+    .acoes-formulario {
+        @apply flex flex-wrap items-center justify-end gap-3 border-t border-borda/60 pt-4;
+    }
+
+    .acoes-formulario > .botao {
+        @apply max-sm:w-full;
     }
 
     .cartao {
@@ -116,7 +161,7 @@ body {
     }
 
     .tabela thead th {
-        @apply border-b border-borda bg-[#fbf7f0] px-4 py-3 text-[10px] font-bold tracking-[0.14em] text-texto-suave uppercase;
+        @apply border-b border-borda bg-[#fbf7f0] px-4 py-3 text-xs font-bold tracking-[0.14em] text-texto-suave uppercase;
     }
 
     .tabela tbody td {
@@ -132,7 +177,7 @@ body {
     }
 
     .etiqueta {
-        @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-bold tracking-[0.1em] uppercase;
+        @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold tracking-[0.1em] uppercase;
     }
 
     .etiqueta-verde {

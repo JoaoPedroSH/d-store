@@ -110,14 +110,14 @@ function submeter() {
             descricao="Finalize uma venda efetuada pelo WhatsApp ou balcão, dando baixa automática no estoque."
         >
             <template #acoes>
-                <Link href="/painel/vendas" class="botao-secundario text-xs">
+                <Link href="/painel/vendas" class="botao botao-contorno">
                     ← Voltar às vendas
                 </Link>
             </template>
         </CabecalhoPagina>
 
         <div class="grid gap-8 lg:grid-cols-3">
-            <div class="lg:col-span-2 rounded-3xl border border-borda bg-superficie p-8 shadow-sm">
+            <div class="lg:col-span-2 cartao painel-bloco">
                 <form class="space-y-6" @submit.prevent="submeter">
                     <div v-if="negociacao_pre_selecionada" class="rounded-2xl border border-marca/40 bg-[#f9f6f0] p-4 text-xs">
                         <span class="font-bold text-marca-escura uppercase block">Vinculada à Negociação:</span>
@@ -133,14 +133,14 @@ function submeter() {
                             v-model="form.produto_id"
                             required
                             class="campo"
-                            :class="{ 'border-red-500': form.errors.produto_id }"
+                            :class="{ 'campo-erro': form.errors.produto_id }"
                         >
                             <option value="">Selecione o produto</option>
                             <option v-for="p in produtos" :key="p.id" :value="p.id">
                                 {{ p.nome }} — {{ moeda(p.preco_venda) }} [{{ p.tipo_aquisicao_rotulo }}] (Estoque: {{ p.estoque }})
                             </option>
                         </select>
-                        <p v-if="form.errors.produto_id" class="mensagem-erro">{{ form.errors.produto_id }}</p>
+                        <p v-if="form.errors.produto_id" class="texto-erro">{{ form.errors.produto_id }}</p>
                     </div>
 
                     <!-- Variação (se houver) -->
@@ -150,14 +150,14 @@ function submeter() {
                             v-model="form.variacao_id"
                             required
                             class="campo"
-                            :class="{ 'border-red-500': form.errors.variacao_id }"
+                            :class="{ 'campo-erro': form.errors.variacao_id }"
                         >
                             <option value="">Selecione a variação</option>
                             <option v-for="v in produtoSelecionado.variacoes" :key="v.id" :value="v.id">
                                 {{ v.rotulo }} — Restam {{ v.estoque }} un.
                             </option>
                         </select>
-                        <p v-if="form.errors.variacao_id" class="mensagem-erro">{{ form.errors.variacao_id }}</p>
+                        <p v-if="form.errors.variacao_id" class="texto-erro">{{ form.errors.variacao_id }}</p>
                     </div>
 
                     <!-- Lote de Consignação (se produto for consignado e houver múltiplos lotes) -->
@@ -180,7 +180,7 @@ function submeter() {
                                 {{ c.nome }} ({{ c.telefone || 'Sem telefone' }})
                             </option>
                         </select>
-                        <p class="text-[11px] text-texto-suave mt-1">
+                        <p class="text-xs text-texto-suave mt-1">
                             Vincule ao cliente para alimentar o histórico de compras e estatísticas de fidelidade.
                         </p>
                     </div>
@@ -255,13 +255,13 @@ function submeter() {
                         />
                     </div>
 
-                    <div class="flex items-center justify-end gap-3 pt-4 border-t border-borda/60">
-                        <Link href="/painel/vendas" class="botao-secundario">
+                    <div class="acoes-formulario">
+                        <Link href="/painel/vendas" class="botao botao-contorno">
                             Cancelar
                         </Link>
                         <button
                             type="submit"
-                            class="botao px-8 py-3 tracking-[0.16em]"
+                            class="botao botao-primario"
                             :disabled="form.processing"
                         >
                             <Icone nome="check" :tamanho="16" />
@@ -274,7 +274,7 @@ function submeter() {
             <!-- Resumo Financeiro da Venda -->
             <div class="space-y-6">
                 <div class="rounded-3xl border border-borda bg-[#fcfaf7] p-6 shadow-sm space-y-4">
-                    <h3 class="font-titulos text-xl font-semibold text-texto border-b border-borda/60 pb-3">
+                    <h3 class="titulo-secao titulo-dividido">
                         Fechamento da Venda
                     </h3>
 

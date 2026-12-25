@@ -34,7 +34,8 @@ class SalvarProdutoRequest extends FormRequest
             'fornecedor_id' => ['nullable', 'integer', 'exists:fornecedores,id'],
             'tipo_aquisicao' => ['required', Rule::enum(TipoAquisicao::class)],
             'preco_custo' => ['required', 'numeric', 'min:0', 'max:9999999.99'],
-            'preco_venda' => ['required', 'numeric', 'min:0', 'max:9999999.99'],
+            'preco_venda' => ['required', 'numeric', 'decimal:0,2', 'min:0', 'max:9999999.99'],
+            'preco_promocional' => ['nullable', 'numeric', 'decimal:0,2', 'min:0.01', 'lt:preco_venda'],
             'percentual_comissao' => ['nullable', 'numeric', 'min:0', 'max:100'],
             'despesas_adicionais' => ['nullable', 'numeric', 'min:0', 'max:9999999.99'],
             'estoque' => ['nullable', 'integer', 'min:0'],
@@ -48,12 +49,25 @@ class SalvarProdutoRequest extends FormRequest
             'variacoes.*.cor' => ['nullable', 'string', 'max:60'],
             'variacoes.*.sku' => ['nullable', 'string', 'max:100'],
             'variacoes.*.estoque' => ['nullable', 'integer', 'min:0'],
+            'recorte_provador' => ['nullable', 'image', 'mimes:png,webp', 'max:5120', 'dimensions:max_width=4096,max_height=4096'],
+            'remover_recorte' => ['boolean'],
             'imagens' => ['nullable', 'array'],
             'imagens.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
             'remover_imagens' => ['nullable', 'array'],
             'remover_imagens.*' => ['integer'],
             'imagem_capa_id' => ['nullable', 'integer'],
             'nova_capa' => ['nullable', 'integer', 'min:0', 'max:20'],
+        ];
+    }
+
+    /** @return array<string, string> */
+    public function messages(): array
+    {
+        return [
+            'preco_promocional.lt' => 'O preço promocional deve ser menor que o preço de venda.',
+            'preco_promocional.min' => 'O preço promocional deve ser positivo.',
+            'preco_promocional.decimal' => 'Informe o preço promocional com até duas casas decimais.',
+            'preco_venda.decimal' => 'Informe o preço de venda com até duas casas decimais.',
         ];
     }
 

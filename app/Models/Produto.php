@@ -22,6 +22,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
     'tipo_aquisicao',
     'preco_custo',
     'preco_venda',
+    'preco_promocional',
+    'imagem_provador',
     'percentual_comissao',
     'despesas_adicionais',
     'estoque',
@@ -41,12 +43,18 @@ class Produto extends Model
             'status' => StatusProduto::class,
             'preco_custo' => 'decimal:2',
             'preco_venda' => 'decimal:2',
+            'preco_promocional' => 'decimal:2',
             'percentual_comissao' => 'decimal:2',
             'despesas_adicionais' => 'decimal:2',
             'estoque' => 'integer',
             'destaque' => 'boolean',
             'publicado' => 'boolean',
         ];
+    }
+
+    public function precoAtual(): float
+    {
+        return (float) ($this->preco_promocional ?? $this->preco_venda);
     }
 
     public function categoria(): BelongsTo

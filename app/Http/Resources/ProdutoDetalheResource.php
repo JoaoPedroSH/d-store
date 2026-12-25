@@ -6,6 +6,7 @@ use App\Models\Produto;
 use App\Services\WhatsAppService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Facades\Storage;
 
 /** @mixin Produto */
 class ProdutoDetalheResource extends JsonResource
@@ -32,6 +33,7 @@ class ProdutoDetalheResource extends JsonResource
             'sku' => $this->sku,
             'descricao' => $this->descricao,
             'preco_venda' => (float) $this->preco_venda,
+            'preco_promocional' => $this->preco_promocional === null ? null : (float) $this->preco_promocional,
             'status' => $this->status->value,
             'status_rotulo' => $this->status->rotulo(),
             'status_cor' => $this->status->corClasse(),
@@ -50,6 +52,7 @@ class ProdutoDetalheResource extends JsonResource
                 'alt' => $imagem->alt,
                 'capa' => $imagem->capa,
             ])->values()->all(),
+            'provador_url' => $this->imagem_provador ? Storage::disk('public')->url($this->imagem_provador) : null,
             'imagem_url' => $capa?->url,
             'variacoes' => $this->variacoes->map(fn ($variacao): array => [
                 'id' => $variacao->getKey(),

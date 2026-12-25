@@ -56,3 +56,18 @@ export function linkWhatsApp(numero, mensagem = '') {
 
     return `https://wa.me/${completo}${mensagem ? `?text=${encodeURIComponent(mensagem)}` : ''}`;
 }
+
+export function estiloDoTema(tema = {}) {
+    return {
+        '--cor-fundo': tema.fundo,
+        '--cor-superficie': tema.superficie,
+        '--cor-primaria': tema.primaria,
+        '--cor-primaria-escura': tema.primaria_escura,
+        '--cor-destaque': tema.destaque,
+        '--cor-texto': tema.texto,
+        '--cor-texto-suave': tema.texto_suave,
+        '--cor-menu': tema.menu,
+        '--fonte-titulos-escolhida': tema.fonte_titulos && `var(--font-${slugFonte(tema.fonte_titulos)})`,
+        '--fonte-texto-escolhida': tema.fonte_texto && `var(--font-${slugFonte(tema.fonte_texto)})`,
+    };
+}

@@ -2,7 +2,7 @@
 import { Head, Link, router, usePage } from '@inertiajs/vue3';
 import { computed, ref, watch } from 'vue';
 import Icone from '../Componentes/Icone.vue';
-import { iniciais, slugFonte } from '../utilitarios/formatacao';
+import { iniciais, estiloDoTema } from '../utilitarios/formatacao';
 
 const page = usePage();
 
@@ -14,18 +14,7 @@ const flash = computed(() => page.props.flash ?? {});
 const menuAberto = ref(false);
 const notificacoes = ref([]);
 
-const estiloTema = computed(() => ({
-    '--cor-fundo': tema.value.fundo,
-    '--cor-superficie': tema.value.superficie,
-    '--cor-primaria': tema.value.primaria,
-    '--cor-primaria-escura': tema.value.primaria_escura,
-    '--cor-destaque': tema.value.destaque,
-    '--cor-texto': tema.value.texto,
-    '--cor-texto-suave': tema.value.texto_suave,
-    '--cor-menu': tema.value.menu,
-    '--fonte-titulos-escolhida': `var(--font-${slugFonte(tema.value.fonte_titulos)})`,
-    '--fonte-texto-escolhida': `var(--font-${slugFonte(tema.value.fonte_texto)})`,
-}));
+const estiloTema = computed(() => estiloDoTema(tema.value));
 
 const grupos = [
     {
@@ -153,7 +142,7 @@ watch(
                     <p class="truncate font-titulos text-lg font-semibold tracking-[0.06em] text-white uppercase">
                         {{ loja.nome }}
                     </p>
-                    <p class="text-[9px] tracking-[0.24em] text-[#b8a488] uppercase">Painel administrativo</p>
+                    <p class="text-xs tracking-[0.24em] text-[#b8a488] uppercase">Painel administrativo</p>
                 </div>
                 <button
                     type="button"
@@ -167,7 +156,7 @@ watch(
 
             <nav class="rolagem-fina flex-1 overflow-y-auto px-3 py-5">
                 <div v-for="grupo in grupos" :key="grupo.titulo" class="mb-5">
-                    <p class="mb-2 px-3 text-[9px] font-bold tracking-[0.22em] text-[#9b8970] uppercase">
+                    <p class="mb-2 px-3 text-xs font-bold tracking-[0.22em] text-[#9b8970] uppercase">
                         {{ grupo.titulo }}
                     </p>
                     <div class="grid gap-0.5">
@@ -219,7 +208,7 @@ watch(
                     </button>
 
                     <div class="min-w-0">
-                        <p class="text-[9px] font-bold tracking-[0.2em] text-texto-suave uppercase">
+                        <p class="text-xs font-bold tracking-[0.2em] text-texto-suave uppercase">
                             {{ loja.nome }}
                         </p>
                         <p class="truncate font-titulos text-xl leading-tight font-semibold text-texto">
@@ -231,7 +220,7 @@ watch(
                         <Link
                             href="/"
                             target="_blank"
-                            class="hidden items-center gap-1.5 rounded-full border border-borda bg-white/70 px-3.5 py-2 text-xs font-semibold text-texto-suave transition hover:border-marca hover:text-marca-escura sm:inline-flex"
+                            class="botao botao-contorno botao-pequeno hidden sm:inline-flex"
                         >
                             <Icone nome="loja" :tamanho="14" />
                             Ver loja
@@ -243,7 +232,7 @@ watch(
                             </span>
                             <div class="leading-tight">
                                 <p class="max-w-32 truncate text-xs font-semibold text-texto">{{ usuario.nome }}</p>
-                                <p class="max-w-32 truncate text-[10px] text-texto-suave">{{ usuario.email }}</p>
+                                <p class="max-w-32 truncate text-xs text-texto-suave">{{ usuario.email }}</p>
                             </div>
                         </div>
 
@@ -256,6 +245,12 @@ watch(
             </header>
 
             <main class="mx-auto w-full max-w-[1500px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+                <div v-if="Object.keys(page.props.errors ?? {}).length" role="alert" class="mb-6 rounded-2xl border border-perigo/30 bg-red-50 p-4 text-sm text-perigo">
+                    <p class="font-semibold">Confira os dados informados</p>
+                    <ul class="mt-2 list-disc space-y-1 pl-5">
+                        <li v-for="(mensagem, campo) in page.props.errors" :key="campo">{{ mensagem }}</li>
+                    </ul>
+                </div>
                 <slot />
             </main>
         </div>

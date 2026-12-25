@@ -51,7 +51,7 @@ function registrarDevolucao() {
                     v-if="linkWhatsApp(consignacao.fornecedor?.whatsapp)"
                     :href="linkWhatsApp(consignacao.fornecedor?.whatsapp, `Olá ${consignacao.fornecedor?.nome}! Segue o balanço das suas peças consignadas na Demari Store.`)"
                     target="_blank"
-                    class="botao bg-emerald-600 hover:bg-emerald-700 text-white"
+                    class="botao botao-sucesso"
                 >
                     <Icone nome="whatsapp" :tamanho="16" />
                     <span>WhatsApp</span>
@@ -59,12 +59,12 @@ function registrarDevolucao() {
                 <button
                     v-if="consignacao.quantidade_disponivel > 0"
                     type="button"
-                    class="botao-secundario text-xs"
+                    class="botao botao-contorno"
                     @click="modalDevolucaoAberto = true"
                 >
                     Devolver Peças
                 </button>
-                <Link href="/painel/consignacoes" class="botao-secundario text-xs">
+                <Link href="/painel/consignacoes" class="botao botao-contorno">
                     ← Voltar às consignações
                 </Link>
             </template>
@@ -72,9 +72,9 @@ function registrarDevolucao() {
 
         <!-- Detalhes do Acordo -->
         <div class="grid gap-6 lg:grid-cols-3">
-            <div class="lg:col-span-2 rounded-3xl border border-borda bg-superficie p-8 shadow-sm space-y-6">
+            <div class="lg:col-span-2 cartao painel-bloco space-y-6">
                 <div>
-                    <h2 class="font-titulos text-xl font-semibold text-texto pb-2 border-b border-borda/60">
+                    <h2 class="titulo-secao titulo-dividido">
                         Termos do Lote Consignado
                     </h2>
 
@@ -121,7 +121,7 @@ function registrarDevolucao() {
 
                 <!-- Balanço de Quantidades -->
                 <div class="border-t border-borda/60 pt-6">
-                    <h3 class="font-titulos text-lg font-semibold text-texto mb-4">
+                    <h3 class="titulo-secao mb-4">
                         Balanço Físico do Lote
                     </h3>
 
@@ -151,8 +151,8 @@ function registrarDevolucao() {
 
             <!-- Coluna Lateral: Resumo Financeiro & Vendas do Lote -->
             <div class="space-y-6">
-                <div class="rounded-3xl border border-borda bg-superficie p-6 shadow-sm space-y-4">
-                    <h3 class="font-titulos text-lg font-semibold text-texto border-b border-borda/60 pb-2">
+                <div class="cartao painel-bloco space-y-4">
+                    <h3 class="titulo-secao titulo-dividido">
                         Prestação de Contas
                     </h3>
 
@@ -183,8 +183,8 @@ function registrarDevolucao() {
         </div>
 
         <!-- Tabela de Peças Vendidas deste Lote -->
-        <div class="rounded-3xl border border-borda bg-superficie p-6 shadow-sm">
-            <h3 class="font-titulos text-xl font-semibold text-texto mb-4 pb-2 border-b border-borda/60">
+        <div class="cartao painel-bloco">
+            <h3 class="titulo-secao titulo-dividido mb-4">
                 Peças Vendidas deste Lote
             </h3>
 
@@ -244,14 +244,14 @@ function registrarDevolucao() {
             class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
         >
             <div class="w-full max-w-md rounded-3xl border border-borda bg-white p-6 shadow-2xl">
-                <h3 class="font-titulos text-xl font-semibold text-texto">Devolver Peças ao Consignante</h3>
+                <h3 class="titulo-secao">Devolver Peças ao Consignante</h3>
                 <p class="text-xs text-texto-suave mt-1">
                     {{ consignacao.produto?.nome }} • Restam {{ consignacao.quantidade_disponivel }} un. em loja
                 </p>
 
                 <form class="mt-4 space-y-4" @submit.prevent="registrarDevolucao">
                     <div>
-                        <label class="rotulo text-xs">Quantidade a Devolver *</label>
+                        <label class="rotulo">Quantidade a Devolver *</label>
                         <input
                             v-model.number="formDevolucao.quantidade"
                             type="number"
@@ -263,7 +263,7 @@ function registrarDevolucao() {
                     </div>
 
                     <div>
-                        <label class="rotulo text-xs">Motivo da Devolução</label>
+                        <label class="rotulo">Motivo da Devolução</label>
                         <input
                             v-model="formDevolucao.motivo"
                             type="text"
@@ -275,14 +275,14 @@ function registrarDevolucao() {
                     <div class="mt-6 flex items-center justify-end gap-3 pt-3 border-t border-borda/60">
                         <button
                             type="button"
-                            class="botao-secundario text-xs"
+                            class="botao botao-contorno"
                             @click="modalDevolucaoAberto = false"
                         >
                             Cancelar
                         </button>
                         <button
                             type="submit"
-                            class="botao text-xs"
+                            class="botao botao-primario"
                             :disabled="formDevolucao.processing"
                         >
                             Confirmar Devolução

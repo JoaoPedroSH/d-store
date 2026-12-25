@@ -29,6 +29,8 @@ class ProdutoService
                 ...Arr::except($dados, [
                     'variacoes',
                     'imagens',
+                    'recorte_provador',
+                    'remover_recorte',
                     'remover_imagens',
                     'imagem_capa_id',
                     'nova_capa',
@@ -37,6 +39,7 @@ class ProdutoService
                 'estoque' => $this->estoqueInformado($dados, $variacoes),
             ]);
 
+            $this->sincronizarRecorte($produto, $dados['recorte_provador'] ?? null, (bool) ($dados['remover_recorte'] ?? false));
             $this->sincronizarVariacoes($produto, $variacoes);
             $this->processarImagens(
                 $produto,
@@ -64,6 +67,8 @@ class ProdutoService
                 ...Arr::except($dados, [
                     'variacoes',
                     'imagens',
+                    'recorte_provador',
+                    'remover_recorte',
                     'remover_imagens',
                     'imagem_capa_id',
                     'nova_capa',
@@ -72,6 +77,7 @@ class ProdutoService
                 'estoque' => $this->estoqueInformado($dados, $variacoes),
             ])->save();
 
+            $this->sincronizarRecorte($produto, $dados['recorte_provador'] ?? null, (bool) ($dados['remover_recorte'] ?? false));
             $this->sincronizarVariacoes($produto, $variacoes);
             $this->processarImagens(
                 $produto,
@@ -87,6 +93,19 @@ class ProdutoService
         });
     }
 
+    private function sincronizarRecorte(Produto $produto, ?UploadedFile $arquivo, bool $remover): void
+    {
+        if ($arquivo === null && ! $remover) {
+            return;
+        }
+
+        $anterior = $produto->imagem_provador;
+        $produto->update([
+            'imagem_provador' => $arquivo ? $this->imagens->salvar($arquivo, "produtos/{$produto->getKey()}/provador") : null,
+        ]);
+        DB::afterCommit(fn () => $this->imagens->remover($anterior));
+    }
+
     public function excluir(Produto $produto): void
     {
         DB::transaction(function () use ($produto): void {
@@ -99,6 +118,7 @@ class ProdutoService
             $produto->imagens()->delete();
             $produto->variacoes()->delete();
             $produto->delete();
+            DB::afterCommit(fn () => $this->imagens->remover($produto->imagem_provador));
         });
     }
 

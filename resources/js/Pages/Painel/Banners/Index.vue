@@ -31,7 +31,7 @@ function excluir(banner) {
             descricao="Gerencie as imagens, chamadas e links da vitrine inicial da loja."
         >
             <template #acoes>
-                <Link href="/painel/banners/criar" class="botao">
+                <Link href="/painel/banners/criar" class="botao botao-primario">
                     <Icone nome="mais" :tamanho="16" />
                     <span>Novo Banner</span>
                 </Link>
@@ -42,7 +42,7 @@ function excluir(banner) {
             <div
                 v-for="b in banners"
                 :key="b.id"
-                class="overflow-hidden rounded-3xl border border-borda bg-superficie shadow-sm flex flex-col justify-between"
+                class="overflow-hidden cartao flex flex-col justify-between"
             >
                 <div class="relative h-44 w-full bg-[#f0eae1] overflow-hidden">
                     <img
@@ -56,7 +56,7 @@ function excluir(banner) {
                     </div>
 
                     <span
-                        class="absolute top-3 right-3 text-[10px] font-bold px-2 py-0.5 rounded-full"
+                        class="absolute top-3 right-3 text-xs font-bold px-2 py-0.5 rounded-full"
                         :class="b.ativo ? 'bg-emerald-100 text-emerald-800' : 'bg-stone-200 text-stone-700'"
                     >
                         {{ b.ativo ? 'Ativo' : 'Inativo' }}
@@ -65,27 +65,27 @@ function excluir(banner) {
 
                 <div class="p-5 flex-1 flex flex-col justify-between">
                     <div>
-                        <h3 class="font-titulos text-lg font-semibold text-texto">{{ b.titulo }}</h3>
+                        <h3 class="titulo-secao">{{ b.titulo }}</h3>
                         <p v-if="b.subtitulo" class="text-xs text-texto-suave mt-1 line-clamp-2">
                             {{ b.subtitulo }}
                         </p>
-                        <p v-if="b.link" class="text-[11px] text-marca-escura mt-2 truncate">
+                        <p v-if="b.link" class="text-xs text-marca-escura mt-2 truncate">
                             Link: {{ b.link }}
                         </p>
                     </div>
 
-                    <div class="mt-4 pt-3 border-t border-borda/60 flex items-center justify-between text-xs">
+                    <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-borda/60 pt-4 text-xs">
                         <span class="text-texto-suave">Ordem: {{ b.ordem }}</span>
                         <div class="flex items-center gap-2">
                             <Link
                                 :href="`/painel/banners/${b.id}/editar`"
-                                class="text-marca-escura font-semibold hover:underline"
+                                class="botao botao-contorno botao-pequeno"
                             >
                                 Editar
                             </Link>
                             <button
                                 type="button"
-                                class="text-red-600 hover:underline"
+                                class="botao botao-perigo botao-pequeno"
                                 @click="excluir(b)"
                             >
                                 Excluir
@@ -103,7 +103,7 @@ function excluir(banner) {
             icone="banners"
         >
             <template #acao>
-                <Link href="/painel/banners/criar" class="botao text-xs">
+                <Link href="/painel/banners/criar" class="botao botao-primario">
                     <Icone nome="mais" :tamanho="14" />
                     <span>Cadastrar Banner</span>
                 </Link>

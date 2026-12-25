@@ -51,7 +51,7 @@ function excluir(cliente) {
             descricao="Histórico de compras, preferências, preferências de contato e WhatsApp."
         >
             <template #acoes>
-                <Link href="/painel/clientes/criar" class="botao">
+                <Link href="/painel/clientes/criar" class="botao botao-primario">
                     <Icone nome="mais" :tamanho="16" />
                     <span>Novo Cliente</span>
                 </Link>
@@ -59,29 +59,29 @@ function excluir(cliente) {
         </CabecalhoPagina>
 
         <!-- Filtros -->
-        <div class="rounded-3xl border border-borda bg-superficie p-5 shadow-sm">
+        <div class="cartao painel-bloco">
             <form class="flex flex-wrap items-center gap-4" @submit.prevent="aplicarFiltros">
                 <div class="flex-1 min-w-[240px]">
-                    <label class="rotulo text-xs">Pesquisar</label>
+                    <label class="rotulo">Pesquisar</label>
                     <input
                         v-model="filtroForm.busca"
                         type="text"
                         placeholder="Nome, telefone, e-mail ou CPF..."
-                        class="campo text-xs py-2"
+                        class="campo"
                     />
                 </div>
 
                 <div class="w-48">
-                    <label class="rotulo text-xs">Situação</label>
-                    <select v-model="filtroForm.ativo" class="campo text-xs py-2">
+                    <label class="rotulo">Situação</label>
+                    <select v-model="filtroForm.ativo" class="campo">
                         <option value="">Todos</option>
                         <option value="sim">Ativos</option>
                         <option value="nao">Inativos</option>
                     </select>
                 </div>
 
-                <div class="flex items-center gap-2 pt-5">
-                    <button type="submit" class="botao text-xs py-2 px-4">
+                <div class="flex flex-wrap items-end gap-2">
+                    <button type="submit" class="botao botao-primario">
                         <Icone nome="busca" :tamanho="14" />
                         <span>Buscar</span>
                     </button>
@@ -90,7 +90,7 @@ function excluir(cliente) {
         </div>
 
         <!-- Tabela -->
-        <div class="overflow-hidden rounded-3xl border border-borda bg-superficie shadow-sm">
+        <div class="overflow-hidden cartao">
             <div v-if="clientes.data && clientes.data.length > 0" class="overflow-x-auto">
                 <table class="tabela">
                     <thead>
@@ -150,7 +150,7 @@ function excluir(cliente) {
                             <td>
                                 <span
                                     v-if="c.recorrente"
-                                    class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 uppercase"
+                                    class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 uppercase"
                                 >
                                     ★ Recorrente
                                 </span>
@@ -171,21 +171,21 @@ function excluir(cliente) {
                                     <Link
                                         :href="`/painel/clientes/${c.id}`"
                                         title="Ver histórico e perfil"
-                                        class="rounded-lg p-1.5 text-texto-suave hover:bg-[#f3ede3] hover:text-texto"
+                                        class="botao-icone"
                                     >
                                         <Icone nome="olho" :tamanho="16" />
                                     </Link>
                                     <Link
                                         :href="`/painel/clientes/${c.id}/editar`"
                                         title="Editar dados"
-                                        class="rounded-lg p-1.5 text-texto-suave hover:bg-[#f3ede3] hover:text-marca-escura"
+                                        class="botao-icone"
                                     >
                                         <Icone nome="editar" :tamanho="16" />
                                     </Link>
                                     <button
                                         type="button"
                                         title="Excluir cliente"
-                                        class="rounded-lg p-1.5 text-texto-suave hover:bg-red-50 hover:text-red-700"
+                                        class="botao-icone botao-icone-perigo"
                                         @click="excluir(c)"
                                     >
                                         <Icone nome="lixo" :tamanho="16" />

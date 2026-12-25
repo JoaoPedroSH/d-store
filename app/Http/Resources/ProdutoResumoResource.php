@@ -28,6 +28,7 @@ class ProdutoResumoResource extends JsonResource
             'slug' => $this->slug,
             'sku' => $this->sku,
             'preco_venda' => (float) $this->preco_venda,
+            'preco_promocional' => $this->preco_promocional === null ? null : (float) $this->preco_promocional,
             'status' => $this->status->value,
             'status_rotulo' => $this->status->rotulo(),
             'status_cor' => $this->status->corClasse(),

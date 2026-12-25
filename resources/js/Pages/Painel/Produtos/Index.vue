@@ -6,6 +6,7 @@ import EstadoVazio from '../../../Componentes/EstadoVazio.vue';
 import EtiquetaStatus from '../../../Componentes/EtiquetaStatus.vue';
 import Icone from '../../../Componentes/Icone.vue';
 import Paginacao from '../../../Componentes/Paginacao.vue';
+import PrecoProduto from '../../../Componentes/PrecoProduto.vue';
 import PainelLayout from '../../../Layouts/PainelLayout.vue';
 import { moeda, numero } from '../../../utilitarios/formatacao';
 
@@ -68,7 +69,7 @@ function excluir(produto) {
             descricao="Gerencie catálogo, variações de peças, estoque próprio ou consignado e preços."
         >
             <template #acoes>
-                <Link href="/painel/produtos/criar" class="botao">
+                <Link href="/painel/produtos/criar" class="botao botao-primario">
                     <Icone nome="mais" :tamanho="16" />
                     <span>Novo Produto</span>
                 </Link>
@@ -76,21 +77,21 @@ function excluir(produto) {
         </CabecalhoPagina>
 
         <!-- Filtros de Pesquisa -->
-        <div class="rounded-3xl border border-borda bg-superficie p-5 shadow-sm">
+        <div class="cartao painel-bloco">
             <form class="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5" @submit.prevent="aplicarFiltros">
                 <div>
-                    <label class="rotulo text-xs">Pesquisar</label>
+                    <label class="rotulo">Pesquisar</label>
                     <input
                         v-model="filtroForm.busca"
                         type="text"
                         placeholder="Nome, código SKU..."
-                        class="campo text-xs py-2"
+                        class="campo"
                     />
                 </div>
 
                 <div>
-                    <label class="rotulo text-xs">Categoria</label>
-                    <select v-model="filtroForm.categoria_id" class="campo text-xs py-2">
+                    <label class="rotulo">Categoria</label>
+                    <select v-model="filtroForm.categoria_id" class="campo">
                         <option value="">Todas as categorias</option>
                         <option v-for="cat in categorias" :key="cat.id" :value="cat.id">
                             {{ cat.nome }}
@@ -99,8 +100,8 @@ function excluir(produto) {
                 </div>
 
                 <div>
-                    <label class="rotulo text-xs">Tipo de Aquisição</label>
-                    <select v-model="filtroForm.tipo_aquisicao" class="campo text-xs py-2">
+                    <label class="rotulo">Tipo de Aquisição</label>
+                    <select v-model="filtroForm.tipo_aquisicao" class="campo">
                         <option value="">Todos os tipos</option>
                         <option value="proprio">Estoque Próprio</option>
                         <option value="consignado">Consignado</option>
@@ -108,8 +109,8 @@ function excluir(produto) {
                 </div>
 
                 <div>
-                    <label class="rotulo text-xs">Status Comercial</label>
-                    <select v-model="filtroForm.status" class="campo text-xs py-2">
+                    <label class="rotulo">Status Comercial</label>
+                    <select v-model="filtroForm.status" class="campo">
                         <option value="">Todos os status</option>
                         <option value="disponivel">Disponível</option>
                         <option value="com_interessados">Com Interessados</option>
@@ -120,19 +121,19 @@ function excluir(produto) {
                 </div>
 
                 <div>
-                    <label class="rotulo text-xs">Publicação</label>
-                    <select v-model="filtroForm.publicado" class="campo text-xs py-2">
+                    <label class="rotulo">Publicação</label>
+                    <select v-model="filtroForm.publicado" class="campo">
                         <option value="">Todos</option>
                         <option value="sim">Publicados na Loja</option>
                         <option value="nao">Ocultos</option>
                     </select>
                 </div>
 
-                <div class="sm:col-span-2 md:col-span-3 lg:col-span-5 flex items-center justify-end gap-2 pt-2 border-t border-borda/50">
-                    <button type="button" class="botao-secundario text-xs py-2 px-3" @click="limparFiltros">
+                <div class="acoes-formulario col-span-full">
+                    <button type="button" class="botao botao-contorno" @click="limparFiltros">
                         Limpar
                     </button>
-                    <button type="submit" class="botao text-xs py-2 px-4">
+                    <button type="submit" class="botao botao-primario">
                         <Icone nome="busca" :tamanho="14" />
                         <span>Filtrar</span>
                     </button>
@@ -141,7 +142,7 @@ function excluir(produto) {
         </div>
 
         <!-- Tabela de Produtos -->
-        <div class="overflow-hidden rounded-3xl border border-borda bg-superficie shadow-sm">
+        <div class="overflow-hidden cartao">
             <div v-if="produtos.data && produtos.data.length > 0" class="overflow-x-auto">
                 <table class="tabela">
                     <thead>
@@ -196,7 +197,7 @@ function excluir(produto) {
                             </td>
                             <td>
                                 <div class="text-xs">
-                                    <p class="font-bold text-texto">{{ moeda(produto.preco_venda) }}</p>
+                                    <PrecoProduto :produto="produto" class="font-bold text-texto" />
                                     <p class="text-texto-suave">Custo: {{ moeda(produto.preco_custo) }}</p>
                                 </div>
                             </td>
@@ -228,21 +229,21 @@ function excluir(produto) {
                                         :href="`/produto/${produto.slug}`"
                                         target="_blank"
                                         title="Ver na loja pública"
-                                        class="rounded-lg p-1.5 text-texto-suave hover:bg-[#f3ede3] hover:text-texto transition"
+                                        class="botao-icone"
                                     >
                                         <Icone nome="olho" :tamanho="16" />
                                     </a>
                                     <Link
                                         :href="`/painel/produtos/${produto.id}/editar`"
                                         title="Editar produto"
-                                        class="rounded-lg p-1.5 text-texto-suave hover:bg-[#f3ede3] hover:text-marca-escura transition"
+                                        class="botao-icone"
                                     >
                                         <Icone nome="editar" :tamanho="16" />
                                     </Link>
                                     <button
                                         type="button"
                                         title="Excluir produto"
-                                        class="rounded-lg p-1.5 text-texto-suave hover:bg-red-50 hover:text-red-700 transition"
+                                        class="botao-icone botao-icone-perigo"
                                         @click="excluir(produto)"
                                     >
                                         <Icone nome="lixo" :tamanho="16" />
@@ -261,7 +262,7 @@ function excluir(produto) {
                 icone="produtos"
             >
                 <template #acao>
-                    <Link href="/painel/produtos/criar" class="botao text-xs">
+                    <Link href="/painel/produtos/criar" class="botao botao-primario">
                         <Icone nome="mais" :tamanho="14" />
                         <span>Novo Produto</span>
                     </Link>

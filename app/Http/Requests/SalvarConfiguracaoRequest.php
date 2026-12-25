@@ -31,6 +31,8 @@ class SalvarConfiguracaoRequest extends FormRequest
             'seo_titulo' => ['nullable', 'string', 'max:160'],
             'seo_descricao' => ['nullable', 'string', 'max:300'],
             'logo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'midia_universo' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp,mp4,webm', 'max:30720'],
+            'remover_midia' => ['boolean'],
             'favicon' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp,ico', 'max:2048'],
             'site_cor_fundo' => $cor,
             'site_cor_superficie' => $cor,

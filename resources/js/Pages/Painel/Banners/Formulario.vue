@@ -55,13 +55,13 @@ function submeter() {
             descricao="Defina o título, chamada, link de destino e foto para a vitrine."
         >
             <template #acoes>
-                <Link href="/painel/banners" class="botao-secundario text-xs">
+                <Link href="/painel/banners" class="botao botao-contorno">
                     ← Voltar aos banners
                 </Link>
             </template>
         </CabecalhoPagina>
 
-        <div class="max-w-2xl rounded-3xl border border-borda bg-superficie p-8 shadow-sm">
+        <div class="max-w-2xl cartao painel-bloco">
             <form class="space-y-6" @submit.prevent="submeter">
                 <div>
                     <label class="rotulo">Título Principal *</label>
@@ -71,9 +71,9 @@ function submeter() {
                         required
                         placeholder="Ex: Nova Coleção Elegance"
                         class="campo"
-                        :class="{ 'border-red-500': form.errors.titulo }"
+                        :class="{ 'campo-erro': form.errors.titulo }"
                     />
-                    <p v-if="form.errors.titulo" class="mensagem-erro">{{ form.errors.titulo }}</p>
+                    <p v-if="form.errors.titulo" class="texto-erro">{{ form.errors.titulo }}</p>
                 </div>
 
                 <div>
@@ -124,7 +124,7 @@ function submeter() {
                         type="file"
                         accept="image/*"
                         :required="!isEdicao"
-                        class="block w-full text-xs text-texto-suave file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-marca file:text-white hover:file:bg-marca-escura cursor-pointer"
+                        class="campo-arquivo"
                         @change="selecionarImagem"
                     />
                 </div>
@@ -134,13 +134,13 @@ function submeter() {
                     <img :src="banner.imagem_url" class="h-32 w-full object-cover rounded-2xl border border-borda" />
                 </div>
 
-                <div class="flex items-center justify-end gap-3 pt-4 border-t border-borda/60">
-                    <Link href="/painel/banners" class="botao-secundario">
+                <div class="acoes-formulario">
+                    <Link href="/painel/banners" class="botao botao-contorno">
                         Cancelar
                     </Link>
                     <button
                         type="submit"
-                        class="botao px-6 py-2.5"
+                        class="botao botao-primario"
                         :disabled="form.processing"
                     >
                         <Icone nome="check" :tamanho="16" />

@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Attributes\Appends;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -24,6 +25,29 @@ class Categoria extends Model
             'ativo' => 'boolean',
             'ordem' => 'integer',
         ];
+    }
+
+    /**
+     * @return Collection<int, Categoria>
+     */
+    public static function arvoreLoja(): Collection
+    {
+        $categorias = self::query()
+            ->ativas()
+            ->select(['id', 'categoria_pai_id', 'nome', 'slug', 'descricao', 'imagem'])
+            ->withCount(['produtos' => fn (Builder $query): Builder => $query->publicados()])
+            ->orderBy('ordem')->orderBy('nome')->get();
+
+        $filhos = $categorias->groupBy('categoria_pai_id');
+        $raizes = $categorias->whereNull('categoria_pai_id')->values();
+
+        foreach ($raizes as $raiz) {
+            $subcategorias = $filhos->get($raiz->getKey(), new Collection);
+            $raiz->setRelation('filhos', $subcategorias);
+            $raiz->produtos_count += $subcategorias->sum('produtos_count');
+        }
+
+        return $raizes;
     }
 
     public function pai(): BelongsTo

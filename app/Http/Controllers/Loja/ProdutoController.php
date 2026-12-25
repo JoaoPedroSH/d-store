@@ -37,7 +37,7 @@ class ProdutoController extends Controller
 
         return Inertia::render('Loja/Produto', [
             'produto' => (new ProdutoDetalheResource($produto, $this->whatsApp))->resolve(),
-            'relacionados' => ProdutoResumoResource::collection($relacionados),
+            'relacionados' => ProdutoResumoResource::collection($relacionados)->resolve(),
         ]);
     }
 }

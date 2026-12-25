@@ -1,13 +1,18 @@
 <script setup>
 import { Head, Link } from '@inertiajs/vue3';
-import { computed, ref } from 'vue';
+import { computed, defineAsyncComponent, ref } from 'vue';
 import CartaoProduto from '../../Componentes/CartaoProduto.vue';
 import EtiquetaStatus from '../../Componentes/EtiquetaStatus.vue';
 import Icone from '../../Componentes/Icone.vue';
 import LojaLayout from '../../Layouts/LojaLayout.vue';
-import { moeda } from '../../utilitarios/formatacao';
+import PrecoProduto from '../../Componentes/PrecoProduto.vue';
+import { provadorAtivo } from '../../utilitarios/funcionalidades';
 
 defineOptions({ layout: LojaLayout });
+
+const ProvadorVirtual = provadorAtivo
+    ? defineAsyncComponent(() => import('../../Componentes/ProvadorVirtual.vue'))
+    : null;
 
 const props = defineProps({
     produto: {
@@ -22,7 +27,7 @@ const props = defineProps({
 
 const imagemSelecionada = ref(props.produto.imagem_url || props.produto.imagens?.[0]?.url);
 const variacaoSelecionadaId = ref(
-    props.produto.variacoes?.length > 0 ? props.produto.variacoes[0].id : null,
+    props.produto.variacoes?.find((v) => v.disponivel)?.id ?? props.produto.variacoes?.[0]?.id ?? null,
 );
 
 const variacaoAtual = computed(() => {
@@ -53,6 +58,10 @@ const statusExibicao = computed(() => {
 });
 
 const linkWhatsAppFinal = computed(() => {
+    if (!statusExibicao.value.disponivel) {
+        return null;
+    }
+
     if (variacaoAtual.value?.whatsapp_url) {
         return variacaoAtual.value.whatsapp_url;
     }
@@ -138,10 +147,8 @@ const linkWhatsAppFinal = computed(() => {
                         {{ produto.nome }}
                     </h1>
 
-                    <div class="mt-4 flex items-baseline gap-4">
-                        <span class="font-titulos text-3xl font-bold text-marca-escura">
-                            {{ moeda(produto.preco_venda) }}
-                        </span>
+                    <div class="mt-4 flex flex-wrap items-baseline gap-4">
+                        <PrecoProduto :produto="produto" class="font-titulos text-3xl font-bold text-marca-escura" />
                         <EtiquetaStatus :cor="statusExibicao.cor" :texto="statusExibicao.rotulo" />
                     </div>
                 </div>
@@ -184,24 +191,36 @@ const linkWhatsAppFinal = computed(() => {
 
                 <!-- Botão Comprar / WhatsApp -->
                 <div class="space-y-3 pt-2">
+                    <ProvadorVirtual
+                        v-if="provadorAtivo && (produto.provador_url || imagemSelecionada)"
+                        :key="produto.id"
+                        :imagem="produto.provador_url || imagemSelecionada"
+                        :recorte="!!produto.provador_url"
+                        :categoria="produto.categoria?.slug"
+                        :nome="produto.nome"
+                    />
                     <a
                         v-if="linkWhatsAppFinal"
                         :href="linkWhatsAppFinal"
                         target="_blank"
                         rel="noreferrer"
-                        class="botao w-full justify-center py-4 text-sm tracking-[0.16em] shadow-lg shadow-marca/20"
+                        class="botao botao-primario w-full"
                     >
                         <Icone nome="whatsapp" :tamanho="20" />
-                        <span>Solicitar compra pelo WhatsApp</span>
+                        <span>Demonstrar interesse</span>
                     </a>
                     <div
-                        v-else
+                        v-else-if="!statusExibicao.disponivel"
                         class="rounded-xl border border-amber-300 bg-amber-50 p-4 text-center text-xs text-amber-800"
                     >
                         Peça indisponível para solicitação no momento.
                     </div>
 
-                    <p class="text-center text-xs text-texto-suave">
+                    <p v-else class="text-center text-sm text-texto-suave">
+                        O atendimento pelo WhatsApp está indisponível no momento.
+                    </p>
+
+                    <p v-if="linkWhatsAppFinal" class="text-center text-xs text-texto-suave">
                         Atendimento exclusivo. Respondemos rapidamente com detalhes sobre envio ou retirada.
                     </p>
                 </div>

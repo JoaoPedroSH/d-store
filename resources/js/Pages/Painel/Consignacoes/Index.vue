@@ -50,7 +50,7 @@ function aplicarFiltros() {
             descricao="Acompanhe lotes entregues por consignantes, peças vendidas, saldo em loja e devoluções."
         >
             <template #acoes>
-                <Link href="/painel/consignacoes/criar" class="botao">
+                <Link href="/painel/consignacoes/criar" class="botao botao-primario">
                     <Icone nome="mais" :tamanho="16" />
                     <span>Nova Entrada Consignada</span>
                 </Link>
@@ -76,11 +76,11 @@ function aplicarFiltros() {
         </div>
 
         <!-- Filtros -->
-        <div class="rounded-3xl border border-borda bg-superficie p-5 shadow-sm">
+        <div class="cartao painel-bloco">
             <form class="flex flex-wrap items-center gap-4" @submit.prevent="aplicarFiltros">
                 <div class="flex-1 min-w-[240px]">
-                    <label class="rotulo text-xs">Consignante</label>
-                    <select v-model="filtroForm.fornecedor_id" class="campo text-xs py-2">
+                    <label class="rotulo">Consignante</label>
+                    <select v-model="filtroForm.fornecedor_id" class="campo">
                         <option value="">Todos os parceiros</option>
                         <option v-for="f in fornecedores" :key="f.id" :value="f.id">
                             {{ f.nome_fantasia || f.nome }}
@@ -89,16 +89,16 @@ function aplicarFiltros() {
                 </div>
 
                 <div class="w-48">
-                    <label class="rotulo text-xs">Situação do Lote</label>
-                    <select v-model="filtroForm.situacao" class="campo text-xs py-2">
+                    <label class="rotulo">Situação do Lote</label>
+                    <select v-model="filtroForm.situacao" class="campo">
                         <option value="">Todos</option>
                         <option value="abertas">Com Peças Disponíveis</option>
                         <option value="encerradas">Encerradas (Tudo vendido/devolvido)</option>
                     </select>
                 </div>
 
-                <div class="flex items-center gap-2 pt-5">
-                    <button type="submit" class="botao text-xs py-2 px-4">
+                <div class="flex flex-wrap items-end gap-2">
+                    <button type="submit" class="botao botao-primario">
                         <Icone nome="busca" :tamanho="14" />
                         <span>Filtrar</span>
                     </button>
@@ -107,7 +107,7 @@ function aplicarFiltros() {
         </div>
 
         <!-- Tabela -->
-        <div class="overflow-hidden rounded-3xl border border-borda bg-superficie shadow-sm">
+        <div class="overflow-hidden cartao">
             <div v-if="consignacoes.data && consignacoes.data.length > 0" class="overflow-x-auto">
                 <table class="tabela">
                     <thead>
@@ -158,7 +158,7 @@ function aplicarFiltros() {
                             <td class="text-right">
                                 <Link
                                     :href="`/painel/consignacoes/${c.id}`"
-                                    class="text-xs font-semibold text-marca-escura hover:underline"
+                                    class="botao botao-contorno botao-pequeno"
                                 >
                                     Prestar Contas
                                 </Link>

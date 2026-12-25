@@ -5,6 +5,7 @@ namespace App\Http\Resources;
 use App\Models\Produto;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Facades\Storage;
 
 /** @mixin Produto */
 class ProdutoAdminResource extends JsonResource
@@ -30,6 +31,7 @@ class ProdutoAdminResource extends JsonResource
             'tipo_aquisicao_rotulo' => $this->tipo_aquisicao->rotulo(),
             'preco_custo' => (float) $this->preco_custo,
             'preco_venda' => (float) $this->preco_venda,
+            'preco_promocional' => $this->preco_promocional === null ? null : (float) $this->preco_promocional,
             'percentual_comissao' => $this->percentual_comissao !== null ? (float) $this->percentual_comissao : null,
             'despesas_adicionais' => (float) $this->despesas_adicionais,
             'estoque' => (int) $this->estoque,
@@ -66,6 +68,7 @@ class ProdutoAdminResource extends JsonResource
                 'status' => $variacao->status->value,
                 'rotulo' => $variacao->rotulo,
             ])->values()->all()),
+            'provador_url' => $this->imagem_provador ? Storage::disk('public')->url($this->imagem_provador) : null,
             'imagem_url' => $capa?->url,
             'criado_em' => $this->created_at?->format('d/m/Y H:i'),
             'atualizado_em' => $this->updated_at?->format('d/m/Y H:i'),

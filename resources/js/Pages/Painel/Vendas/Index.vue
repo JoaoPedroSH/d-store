@@ -59,7 +59,7 @@ function limparFiltros() {
             descricao="Histórico de vendas concluídas, controle de comissões, repasses e apuração de lucro."
         >
             <template #acoes>
-                <Link href="/painel/vendas/criar" class="botao">
+                <Link href="/painel/vendas/criar" class="botao botao-primario">
                     <Icone nome="mais" :tamanho="16" />
                     <span>Nova Venda</span>
                 </Link>
@@ -99,21 +99,21 @@ function limparFiltros() {
         </div>
 
         <!-- Filtros -->
-        <div class="rounded-3xl border border-borda bg-superficie p-5 shadow-sm">
+        <div class="cartao painel-bloco">
             <form class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5" @submit.prevent="aplicarFiltros">
                 <div>
-                    <label class="rotulo text-xs">Pesquisar</label>
+                    <label class="rotulo">Pesquisar</label>
                     <input
                         v-model="filtroForm.busca"
                         type="text"
                         placeholder="Cliente ou produto..."
-                        class="campo text-xs py-2"
+                        class="campo"
                     />
                 </div>
 
                 <div>
-                    <label class="rotulo text-xs">Tipo de Estoque</label>
-                    <select v-model="filtroForm.tipo_aquisicao" class="campo text-xs py-2">
+                    <label class="rotulo">Tipo de Estoque</label>
+                    <select v-model="filtroForm.tipo_aquisicao" class="campo">
                         <option value="">Todos</option>
                         <option value="proprio">Estoque Próprio</option>
                         <option value="consignado">Consignado</option>
@@ -121,8 +121,8 @@ function limparFiltros() {
                 </div>
 
                 <div>
-                    <label class="rotulo text-xs">Repasse Consignante</label>
-                    <select v-model="filtroForm.status_repasse" class="campo text-xs py-2">
+                    <label class="rotulo">Repasse Consignante</label>
+                    <select v-model="filtroForm.status_repasse" class="campo">
                         <option value="">Todos</option>
                         <option value="pendente">Pendente de Repasse</option>
                         <option value="pago">Repasse Pago</option>
@@ -130,28 +130,28 @@ function limparFiltros() {
                 </div>
 
                 <div>
-                    <label class="rotulo text-xs">Data Inicial</label>
+                    <label class="rotulo">Data Inicial</label>
                     <input
                         v-model="filtroForm.inicio"
                         type="date"
-                        class="campo text-xs py-2"
+                        class="campo"
                     />
                 </div>
 
                 <div>
-                    <label class="rotulo text-xs">Data Final</label>
+                    <label class="rotulo">Data Final</label>
                     <input
                         v-model="filtroForm.fim"
                         type="date"
-                        class="campo text-xs py-2"
+                        class="campo"
                     />
                 </div>
 
-                <div class="sm:col-span-2 lg:col-span-5 flex items-center justify-end gap-2 pt-2 border-t border-borda/50">
-                    <button type="button" class="botao-secundario text-xs py-1.5 px-3" @click="limparFiltros">
+                <div class="acoes-formulario col-span-full">
+                    <button type="button" class="botao botao-contorno" @click="limparFiltros">
                         Limpar
                     </button>
-                    <button type="submit" class="botao text-xs py-1.5 px-4">
+                    <button type="submit" class="botao botao-primario">
                         <Icone nome="busca" :tamanho="14" />
                         <span>Filtrar</span>
                     </button>
@@ -160,7 +160,7 @@ function limparFiltros() {
         </div>
 
         <!-- Tabela -->
-        <div class="overflow-hidden rounded-3xl border border-borda bg-superficie shadow-sm">
+        <div class="overflow-hidden cartao">
             <div v-if="vendas.data && vendas.data.length > 0" class="overflow-x-auto">
                 <table class="tabela">
                     <thead>
@@ -236,7 +236,7 @@ function limparFiltros() {
                             <td class="text-right">
                                 <Link
                                     :href="`/painel/vendas/${v.id}`"
-                                    class="text-xs font-semibold text-marca-escura hover:underline"
+                                    class="botao botao-contorno botao-pequeno"
                                 >
                                     Ver Detalhes
                                 </Link>

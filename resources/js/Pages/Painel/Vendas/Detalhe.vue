@@ -41,7 +41,7 @@ function estornarRepasse() {
             descricao="Detalhamento financeiro, margem, comissões, repasses e movimentações de caixa."
         >
             <template #acoes>
-                <Link href="/painel/vendas" class="botao-secundario text-xs">
+                <Link href="/painel/vendas" class="botao botao-contorno">
                     ← Voltar às vendas
                 </Link>
             </template>
@@ -49,9 +49,9 @@ function estornarRepasse() {
 
         <!-- Ficha de Detalhes da Venda -->
         <div class="grid gap-6 lg:grid-cols-3">
-            <div class="lg:col-span-2 rounded-3xl border border-borda bg-superficie p-8 shadow-sm space-y-6">
+            <div class="lg:col-span-2 cartao painel-bloco space-y-6">
                 <div>
-                    <h2 class="font-titulos text-xl font-semibold text-texto pb-2 border-b border-borda/60">
+                    <h2 class="titulo-secao titulo-dividido">
                         Dados da Operação
                     </h2>
 
@@ -101,7 +101,7 @@ function estornarRepasse() {
 
                 <!-- Detalhamento de Valores e Comissões -->
                 <div class="border-t border-borda/60 pt-6">
-                    <h3 class="font-titulos text-lg font-semibold text-texto mb-4">
+                    <h3 class="titulo-secao mb-4">
                         Composição Financeira
                     </h3>
 
@@ -157,9 +157,9 @@ function estornarRepasse() {
                 <!-- Painel de Repasse (apenas se consignado) -->
                 <div
                     v-if="venda.tipo_aquisicao === 'consignado'"
-                    class="rounded-3xl border border-borda bg-superficie p-6 shadow-sm space-y-4"
+                    class="cartao painel-bloco space-y-4"
                 >
-                    <h3 class="font-titulos text-lg font-semibold text-texto border-b border-borda/60 pb-2">
+                    <h3 class="titulo-secao titulo-dividido">
                         Situação do Repasse
                     </h3>
 
@@ -183,7 +183,7 @@ function estornarRepasse() {
                         <button
                             v-if="venda.status_repasse === 'pendente'"
                             type="button"
-                            class="botao w-full justify-center text-xs py-2.5"
+                            class="botao botao-primario w-full"
                             @click="marcarRepassePago"
                         >
                             <Icone nome="check" :tamanho="14" />
@@ -192,7 +192,7 @@ function estornarRepasse() {
                         <button
                             v-else
                             type="button"
-                            class="botao-secundario w-full justify-center text-xs py-2 text-red-700 border-red-300 hover:bg-red-50"
+                            class="botao botao-perigo w-full"
                             @click="estornarRepasse"
                         >
                             Estornar para Pendente
@@ -201,8 +201,8 @@ function estornarRepasse() {
                 </div>
 
                 <!-- Movimentações de Caixa Geradas -->
-                <div class="rounded-3xl border border-borda bg-superficie p-6 shadow-sm space-y-4">
-                    <h3 class="font-titulos text-lg font-semibold text-texto border-b border-borda/60 pb-2">
+                <div class="cartao painel-bloco space-y-4">
+                    <h3 class="titulo-secao titulo-dividido">
                         Lançamentos no Caixa
                     </h3>
 
@@ -221,7 +221,7 @@ function estornarRepasse() {
                                     {{ mov.tipo.startsWith('entrada') ? '+' : '-' }}{{ moeda(mov.valor) }}
                                 </span>
                             </div>
-                            <span class="text-[10px] text-texto-suave block mt-1">{{ mov.criado_em }}</span>
+                            <span class="text-xs text-texto-suave block mt-1">{{ mov.criado_em }}</span>
                         </div>
                     </div>
                     <p v-else class="text-xs text-texto-suave">Nenhuma movimentação de caixa vinculada.</p>

@@ -39,16 +39,16 @@ const props = defineProps({
                     v-if="linkWhatsApp(cliente.whatsapp || cliente.telefone)"
                     :href="linkWhatsApp(cliente.whatsapp || cliente.telefone, `Olá ${cliente.nome}! Tudo bem?`)"
                     target="_blank"
-                    class="botao bg-emerald-600 hover:bg-emerald-700 text-white"
+                    class="botao botao-sucesso"
                 >
                     <Icone nome="whatsapp" :tamanho="16" />
                     <span>WhatsApp</span>
                 </a>
-                <Link :href="`/painel/vendas/criar?cliente_id=${cliente.id}`" class="botao">
+                <Link :href="`/painel/vendas/criar?cliente_id=${cliente.id}`" class="botao botao-primario">
                     <Icone nome="mais" :tamanho="16" />
                     <span>Nova Venda</span>
                 </Link>
-                <Link :href="`/painel/clientes/${cliente.id}/editar`" class="botao-secundario">
+                <Link :href="`/painel/clientes/${cliente.id}/editar`" class="botao botao-contorno">
                     <Icone nome="editar" :tamanho="16" />
                     <span>Editar Dados</span>
                 </Link>
@@ -81,8 +81,8 @@ const props = defineProps({
         </div>
 
         <!-- Ficha de Informações Cadastrais e Preferências -->
-        <div class="rounded-3xl border border-borda bg-superficie p-6 shadow-sm">
-            <h2 class="font-titulos text-xl font-semibold text-texto mb-4 pb-2 border-b border-borda/60">
+        <div class="cartao painel-bloco">
+            <h2 class="titulo-secao titulo-dividido mb-4">
                 Dados e Preferências
             </h2>
 
@@ -121,8 +121,8 @@ const props = defineProps({
         </div>
 
         <!-- Histórico de Vendas Concluídas -->
-        <div class="rounded-3xl border border-borda bg-superficie p-6 shadow-sm">
-            <h2 class="font-titulos text-xl font-semibold text-texto mb-4 pb-2 border-b border-borda/60">
+        <div class="cartao painel-bloco">
+            <h2 class="titulo-secao titulo-dividido mb-4">
                 Histórico de Vendas Concluídas
             </h2>
 
@@ -166,8 +166,8 @@ const props = defineProps({
         </div>
 
         <!-- Negociações e Reservas -->
-        <div class="rounded-3xl border border-borda bg-superficie p-6 shadow-sm">
-            <h2 class="font-titulos text-xl font-semibold text-texto mb-4 pb-2 border-b border-borda/60">
+        <div class="cartao painel-bloco">
+            <h2 class="titulo-secao titulo-dividido mb-4">
                 Negociações e Peças de Interesse
             </h2>
 

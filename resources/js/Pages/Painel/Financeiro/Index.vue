@@ -88,8 +88,8 @@ function aplicarFiltros() {
         </div>
 
         <!-- Balanço de Caixa do Período -->
-        <div class="rounded-3xl border border-borda bg-superficie p-6 shadow-sm">
-            <h2 class="font-titulos text-xl font-semibold text-texto pb-3 mb-4 border-b border-borda/60">
+        <div class="cartao painel-bloco">
+            <h2 class="titulo-secao titulo-dividido mb-4">
                 Movimentação do Caixa no Período Selecionado
             </h2>
 
@@ -117,38 +117,38 @@ function aplicarFiltros() {
         </div>
 
         <!-- Filtros do Extrato -->
-        <div class="rounded-3xl border border-borda bg-superficie p-5 shadow-sm">
+        <div class="cartao painel-bloco">
             <form class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" @submit.prevent="aplicarFiltros">
                 <div>
-                    <label class="rotulo text-xs">Tipo de Lançamento</label>
-                    <select v-model="filtroForm.tipo" class="campo text-xs py-2">
+                    <label class="rotulo">Tipo de Lançamento</label>
+                    <select v-model="filtroForm.tipo" class="campo">
                         <option value="">Todos os tipos</option>
-                        <option v-for="t in tipos" :key="t.tipo" :value="t.tipo">
-                            {{ t.tipo }}
+                        <option v-for="tipo in tipos" :key="tipo" :value="tipo">
+                            {{ tipo }}
                         </option>
                     </select>
                 </div>
 
                 <div>
-                    <label class="rotulo text-xs">Data Inicial</label>
+                    <label class="rotulo">Data Inicial</label>
                     <input
                         v-model="filtroForm.inicio"
                         type="date"
-                        class="campo text-xs py-2"
+                        class="campo"
                     />
                 </div>
 
                 <div>
-                    <label class="rotulo text-xs">Data Final</label>
+                    <label class="rotulo">Data Final</label>
                     <input
                         v-model="filtroForm.fim"
                         type="date"
-                        class="campo text-xs py-2"
+                        class="campo"
                     />
                 </div>
 
-                <div class="flex items-center gap-2 pt-5">
-                    <button type="submit" class="botao text-xs py-2 px-4">
+                <div class="flex flex-wrap items-end gap-2">
+                    <button type="submit" class="botao botao-primario">
                         <Icone nome="busca" :tamanho="14" />
                         <span>Filtrar</span>
                     </button>
@@ -157,7 +157,7 @@ function aplicarFiltros() {
         </div>
 
         <!-- Extrato em Tabela -->
-        <div class="overflow-hidden rounded-3xl border border-borda bg-superficie shadow-sm">
+        <div class="overflow-hidden cartao">
             <div v-if="movimentacoes.data && movimentacoes.data.length > 0" class="overflow-x-auto">
                 <table class="tabela">
                     <thead>

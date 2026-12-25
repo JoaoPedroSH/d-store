@@ -15,9 +15,43 @@ use App\Models\Produto;
 use App\Models\Venda;
 use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\DB;
 
 class IndicadoresService
 {
+    /**
+     * @return array{dias: list<array{dia: string, total: int}>, paginas: array<string, int>, produtos: list<array{slug: string, total: int}>}
+     */
+    public function visitasDaSemana(): array
+    {
+        $hoje = today()->toImmutable();
+        $inicio = $hoje->subDays(6);
+        $consulta = DB::table('visitas_loja')->whereBetween('dia', [$inicio->toDateString(), $hoje->toDateString()]);
+        $totais = (clone $consulta)->selectRaw('dia, pagina, sum(visualizacoes) as total')
+            ->groupBy('dia', 'pagina')->get();
+
+        $dias = [];
+        for ($dia = $inicio; $dia <= $hoje; $dia = $dia->addDay()) {
+            $dias[] = [
+                'dia' => $dia->format('d/m'),
+                'total' => (int) $totais->where('dia', $dia->toDateString())->sum('total'),
+            ];
+        }
+
+        return [
+            'dias' => $dias,
+            'paginas' => [
+                'inicio' => (int) $totais->where('pagina', 'loja.inicio')->sum('total'),
+                'catalogo' => (int) $totais->where('pagina', 'loja.catalogo')->sum('total'),
+                'produto' => (int) $totais->where('pagina', 'loja.produto')->sum('total'),
+            ],
+            'produtos' => $consulta->where('pagina', 'loja.produto')
+                ->selectRaw('slug, sum(visualizacoes) as total')
+                ->groupBy('slug')->orderByDesc('total')->orderBy('slug')->limit(5)->get()
+                ->map(fn (object $linha): array => ['slug' => $linha->slug, 'total' => (int) $linha->total])->all(),
+        ];
+    }
+
     /**
      * @return array<string, int|float>
      */

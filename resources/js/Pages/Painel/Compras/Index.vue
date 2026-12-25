@@ -53,7 +53,7 @@ function aplicarFiltros() {
             descricao="Registre compras de lotes de peças, custos de aquisição e contas a pagar aos fornecedores."
         >
             <template #acoes>
-                <Link href="/painel/compras/criar" class="botao">
+                <Link href="/painel/compras/criar" class="botao botao-primario">
                     <Icone nome="mais" :tamanho="16" />
                     <span>Nova Compra</span>
                 </Link>
@@ -86,21 +86,21 @@ function aplicarFiltros() {
         </div>
 
         <!-- Filtros -->
-        <div class="rounded-3xl border border-borda bg-superficie p-5 shadow-sm">
+        <div class="cartao painel-bloco">
             <form class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" @submit.prevent="aplicarFiltros">
                 <div>
-                    <label class="rotulo text-xs">Pesquisar</label>
+                    <label class="rotulo">Pesquisar</label>
                     <input
                         v-model="filtroForm.busca"
                         type="text"
                         placeholder="Descrição ou fornecedor..."
-                        class="campo text-xs py-2"
+                        class="campo"
                     />
                 </div>
 
                 <div>
-                    <label class="rotulo text-xs">Fornecedor</label>
-                    <select v-model="filtroForm.fornecedor_id" class="campo text-xs py-2">
+                    <label class="rotulo">Fornecedor</label>
+                    <select v-model="filtroForm.fornecedor_id" class="campo">
                         <option value="">Todos</option>
                         <option v-for="f in fornecedores" :key="f.id" :value="f.id">
                             {{ f.nome_fantasia || f.nome }}
@@ -109,8 +109,8 @@ function aplicarFiltros() {
                 </div>
 
                 <div>
-                    <label class="rotulo text-xs">Status do Pagamento</label>
-                    <select v-model="filtroForm.status" class="campo text-xs py-2">
+                    <label class="rotulo">Status do Pagamento</label>
+                    <select v-model="filtroForm.status" class="campo">
                         <option value="">Todos</option>
                         <option value="pendente">Totalmente Pendente</option>
                         <option value="parcial">Parcialmente Pago</option>
@@ -118,8 +118,8 @@ function aplicarFiltros() {
                     </select>
                 </div>
 
-                <div class="flex items-center gap-2 pt-5">
-                    <button type="submit" class="botao text-xs py-2 px-4">
+                <div class="flex flex-wrap items-end gap-2">
+                    <button type="submit" class="botao botao-primario">
                         <Icone nome="busca" :tamanho="14" />
                         <span>Filtrar</span>
                     </button>
@@ -128,7 +128,7 @@ function aplicarFiltros() {
         </div>
 
         <!-- Tabela -->
-        <div class="overflow-hidden rounded-3xl border border-borda bg-superficie shadow-sm">
+        <div class="overflow-hidden cartao">
             <div v-if="compras.data && compras.data.length > 0" class="overflow-x-auto">
                 <table class="tabela">
                     <thead>
@@ -183,7 +183,7 @@ function aplicarFiltros() {
                             <td class="text-right">
                                 <Link
                                     :href="`/painel/compras/${c.id}`"
-                                    class="text-xs font-semibold text-marca-escura hover:underline"
+                                    class="botao botao-contorno botao-pequeno"
                                 >
                                     Ver Detalhes
                                 </Link>

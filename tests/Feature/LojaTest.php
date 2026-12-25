@@ -77,7 +77,9 @@ class LojaTest extends TestCase
 
         $resposta = $this->get('/catalogo');
 
-        $resposta->assertStatus(200);
+        $resposta->assertOk();
+        $this->assertSame([$produtoVisivel->slug], array_column($resposta->inertiaProps('produtos.data'), 'slug'));
+        $this->get("/produto/{$produtoOculto->slug}")->assertNotFound();
     }
 
     public function test_pagina_individual_do_produto_exibe_detalhes(): void
@@ -104,7 +106,10 @@ class LojaTest extends TestCase
 
         $resposta = $this->get("/produto/{$produto->slug}");
 
-        $resposta->assertStatus(200);
+        $resposta->assertOk();
+        $this->assertSame($produto->nome, $resposta->inertiaProps('produto.nome'));
+        $this->assertDatabaseHas('visitas_loja', [
+            'pagina' => 'loja.produto', 'slug' => $produto->slug, 'visualizacoes' => 1,
+        ]);
     }
 }
-
