@@ -17,10 +17,11 @@ services:
       APP_KEY: ${APP_KEY:?Defina uma chave Laravel permanente}
       LOG_CHANNEL: stderr
       LOG_LEVEL: warning
-      DB_CONNECTION: pgsql
-      DB_HOST: db
-      DB_DATABASE: demari
-      DB_USERNAME: demari
+      DB_CONNECTION: ${DB_CONNECTION:?Defina DB_CONNECTION no Dokploy}
+      DB_HOST: ${DB_HOST:?Defina DB_HOST no Dokploy}
+      DB_PORT: ${DB_PORT:?Defina DB_PORT no Dokploy}
+      DB_DATABASE: ${DB_DATABASE:?Defina DB_DATABASE no Dokploy}
+      DB_USERNAME: ${DB_USERNAME:?Defina DB_USERNAME no Dokploy}
       DB_PASSWORD: ${DB_PASSWORD:?Defina uma senha para o PostgreSQL}
       SESSION_DRIVER: database
       SESSION_SECURE_COOKIE: "true"
@@ -42,14 +43,15 @@ services:
   db:
     image: docker.io/library/postgres:17-alpine
     restart: unless-stopped
+    command: ["postgres", "-p", "${DB_PORT:?Defina DB_PORT no Dokploy}"]
     environment:
-      POSTGRES_DB: demari
-      POSTGRES_USER: demari
+      POSTGRES_DB: ${DB_DATABASE:?Defina DB_DATABASE no Dokploy}
+      POSTGRES_USER: ${DB_USERNAME:?Defina DB_USERNAME no Dokploy}
       POSTGRES_PASSWORD: ${DB_PASSWORD:?Defina uma senha para o PostgreSQL}
     volumes:
       - postgres:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U demari -d demari"]
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-p", "${DB_PORT:?Defina DB_PORT no Dokploy}", "-U", "${DB_USERNAME:?Defina DB_USERNAME no Dokploy}", "-d", "${DB_DATABASE:?Defina DB_DATABASE no Dokploy}"]
       interval: 5s
       timeout: 5s
       retries: 12
